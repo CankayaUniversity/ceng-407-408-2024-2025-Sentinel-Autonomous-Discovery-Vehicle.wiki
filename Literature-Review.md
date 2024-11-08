@@ -39,3 +39,197 @@ There are different variations, like Bug1 and Bug2:
 &nbsp;
 
 _Figure 2: Bug1 Algorithm_
+* Bug2: The robot follows the obstacle boundary only until it finds a point on the line between its start and the goal.
+&nbsp;
+
+_Figure 3: Bug2 Algorithm_
+
+
+### **2.3.2 Probabilistic Road map (PRM) Algorithm**
+ 
+<div align="justify"> PRM is a simplified sample-based algorithm which works by constructing a probabilistic road map comprising networks of connected nodes in a given map based on free and occupied spaces to find an obstacle free path from start to end point. Once the roadmap is constructed, a path connecting source to destination is extracted using graph searching techniques [3].</div>
+
+### **2.3.3 Artificial Potential Fields**
+ 
+<div align="justify"> The artificial potential field method guides a robot by generating virtual forces that influence its movement. An attractive force pulls the robot toward its goal, while repulsive forces push it away from obstacles to prevent collisions. The robot’s direction and speed are determined by the combined effect of these forces, allowing it to navigate smoothly. However, this method can struggle with “local minima,” where attractive and repulsive forces balance out, potentially trapping the robot without a clear path to the goal [3].</div>
+
+### **2.3.4 Obstacle Avoiding Algorithms Comparison Table**
+
+| **Algorithm**     | **Advantage**                                                                 | **Disadvantage**                                                                                             |
+|-------------------|------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------|
+| **Bug Algorithm** | Simple and easy to implement. <br> Effective in small, static environments.  | Inefficient in complex or dynamic environments. <br> Can get stuck in local minima.                          |
+| **PRM Algorithm** | Fast, continuous path adjustment. <br> Smooth, real-time navigation.         | Can get stuck in local minima. <br> Struggles with multiple obstacles creating conflicts.                    |
+| **APF**           | Works well for large, complex environments. <br> Effective for global path planning. | Computationally expensive. <br> Not ideal for real-time navigation in dynamic environments. |
+
+# **3. Path Planing**
+
+<div align="justify"> Path planning is a crucial component for autonomous vehicles to navigate efficiently and safely within diverse and complex environments. Autonomous vehicles rely on the path planning algorithms to create routes that avoid obstacles by minimizing travel cost like time, distance, and energy. The path planning algorithms are designed to meet the these requirements by generating optimal paths to the vehicle’s environment, capabilities, and constraints.  According to the environment, path planning approaches can be categorized into global and local methods. Global path planning algorithms are used when the environment is known. The algorithms compute a complete route from start to finish. The global path planning algorithms are suitable for static environments where the obstacles and boundaries are predictable. Local path planning algorithms, however, are essential in dynamic or unknown environments, where real-time adjustments must be made based on the sensor data as new obstacles or changes in the environment are detected. </div>
+
+&nbsp;
+
+<div align="justify"> An efficient path planning algorithm depends on factors like, computational resources, complexity of the environment and the need for real-time responsiveness. For static environments, classical approaches like Dijkstra’s and A* are suitable since the environment is mapped well and can produce optimal paths with relatively low computation. Dynamic or unknown environment, on the other hand, more adaptive techniques like D*, RRT (Rapidly-Exploring Random Trees), Genetic Algorithm, ACO (Ant Colony Optimization) and Firefly algorithms are used [4].</div>
+
+## **3.1. Dijkstra’s Algorithm**
+
+
+<div align="justify"> Dijkstra's algorithm is a classic graph search based algorithm to find the shortest path between node in a graph. The algorithm dives node into two sets, “visited” and “unvisited”. The starting node assigned distance of zero, while others are set to infinity. Algorithm updates of each neighboring node if a shorter path is found. After updating neighbors, the current node moves to the “visited” set, and the process repeats until all nodes are visited [5]. Dijkstra's algorithm well perform on the static environments where the map is known in advance. However, the algorithm can be computationally expansive for large graphs in order to travel various nodes.</div>
+
+## **3.2. A * Algorithm**
+
+
+<div align="justify"> A* is an informed based algorithm used to finding the shortest path. It operates similarly to Dijkstra’s algorithm, but A* extends the algorithm by adding heuristics cost. A* algorithm evaluates node by calculating a function f(n) = g(n) + h(n), where:</div>
+&nbsp;
+
+* g(n) is the cost of path from start node, to the current node.
+&nbsp;
+
+* h(n) is the heuristic estimate of the cost of the current node to the goal node.
+
+
+<div align="justify"> Despite Dijkstra's algorithm, A* algorithm prioritize nodes that are promising, guiding the search towards the goal while ensuring the path remains optimal and saving a significant amount of computation time [6].</div>
+
+## **3.3. D * Algorithm**
+
+<div align="justify"> The D* (Dynamic A*) algorithm is a path planning technique designed for dynamic or unknown environments where obstacles can appear or change as the autonomous vehicle navigates [7]. Unlike, traditional algorithms like Dijkstra and A*, which are re-computes paths from scratch, D* adapts by updating only the parts of the path that are affected by changes. This localized update significantly enhances computational efficiency. </div>
+&nbsp;
+&nbsp;
+<div align="justify"> The D* algorithm have operations which are “NEW”, “OPEN”, “CLOSED”, “RAISE”, and “LOWER” [8].</div>
+&nbsp;
+
+* NEW, meaning it has never been placed on the OPEN list.
+
+* OPEN, meaning it is currently on the OPEN list.
+
+* CLOSED, meaning it is no longer the OPEN list.
+* RAISE, indicating its cost is higher than the last time it was on the OPEN list
+* LOWER, indicating its cost is lower than the last time it was on the OPEN list
+
+<div align="justify">D* algorithm iteratively selects and evaluates nodes from the “OPEN” list, starting from the goal node and working backwards towards the start. Each expanded node has a back pointer to the next node towards the target, and it knows the exact cost to reach the goal. When an obstruction is detected along the path, affected nodes are added to “OPEN” list and marked as “RAISED”. Before increasing, the cost of a “RAISED” node, the algorithm checks its neighbors to see if the cost can be reduced. If not, “RAISED” state is propagated to its descendants, which are nodes with back pointers to it. These nodes are then evaluated, and the “RAISE” state continues to spread. If a “RAISE” node’s cost can be reduced, its back pointer is updated, and the “LOWER” state is passed to its neighbors [9].</div>
+
+## **3.4. Rapidly-Exploring Random Tree Algorithm**
+
+<div align="justify">The Rapidly-Exploring Random Tree (RRT) algorithm is a sampling based path planning algorithm method designed to efficiently search high-dimensional spaces, particularly for system with complex dynamics and constraints. RRT is used in autonomous vehicles in part of path planning due to its ability to explore large configuration spaces rapidly.</div>
+
+&nbsp;
+
+<div align="justify">RRT operates by incrementally constructing a tree rooted at the initial configuration and expanding toward random samples within the search space. At each iteration, a new point is randomly selected, and the algorithm identifies the nearest node in the current tree. The tree then extends from this nearest node toward the sample point, constrained by the system’s dynamics. This expansion is toward unexplored regions, allowing RRT to cover the configuration space effectively without extensive prior knowledge [4].</div>
+
+&nbsp;
+
+<div align="justify">The advantages of the RRT algorithm lies in its speed and ease of implementation, It is relatively fast compared to other path planning algorithms. Its main cost is the search for closest neighbor, which becomes more computationally intensive as the number of generated vertices increases [10].</div>
+&nbsp;
+
+__Figure 4: Rapidly-Exploring Random Tree
+
+## **3.5. Genetic Algorithm**
+
+<div align="justify">The Genetic Algorithm (GA) are adaptive heuristic search methods within evolutionary algorithms inspired by natural selection and genetics. These are intelligent exploitation of random searches, using historical data to guide the search toward higher performing regions in the solution space [11].</div>
+&nbsp;
+
+<div align="justify">The GA process starts with a population of random paths, evaluated by a fitness function for criteria like path length, obstacle avoidance, or smoothness. Through selection, crossover and mutation, GA iteratively refines the population. Selection chooses high-fitness individuals as “parents” for the next generation, crossover combines parent traits to enhance diversity, and mutation introduces small random change to explore new areas in the search space.</div>
+&nbsp;
+
+
+<div align="justify">The fitness function plays a critical role in directing the algorithm towards to optimal solutions. For path planning, it typically incorporates constraints like distance, obstacle avoidance, and path smoothness, with each factor weighted according to priority. Over successive generations, GA converges on a set of solutions that balance these factors, progressively refining the path quality.</div>
+&nbsp;
+
+## **3.6. Ant Colony Optimization**
+<div align="justify">The Ant Colony Optimization (ACO) is a natural-inspired optimization algorithm. It is a suitable option for path planning, especially in complex, changing environments. Modeled on the natural behavior of ants locating the shortest path to food [12]. ACO operates by simulating “artificial ants” that traverse a graph from starting point to a target, searching for the shortest path while avoiding obstacles. As ants move, they deposit virtual “pheromones” on the edges of the graph, which act as probabilistic cues to guide subsequent ants. Over time, paths with higher pheromone concentrations attract more ants, reinforcing the desirability of shorter, more efficient routes. Conversely, pheromones on less-traveled paths cleared, allowing the algorithm to avoid local optima by reducing the likelihood of ants choosing suboptimal paths [4].</div>
+&nbsp;
+
+## **3.7. Firefly Algorithm**
+
+
+<div align="justify">The Firefly Algorithm (FA) is metaheuristic optimization technique inspired by the communication and social behavior of fireflies. It has been applied efficiently to path planning for autonomous vehicle systems. The core principle of FA is that fireflies are attracted to brighter ones, moving towards those with higher intensity in order to optimize their path based on specific objectives like distance, safety, and smoothness [13].</div>
+&nbsp;
+
+
+<div align="justify">The Firefly Algorithm (FA) helps  autonomous vehicle systems navigate by balancing exploration with optimization. Each firefly (or solution) is attracted to better options, adapting paths dynamically for complex and unknown environments. FA’s mix of randomness and directed movement enables effective handling of obstacles,  while modifications like decreasing step size enhance convergence speed and efficiency, making FA suitable for real time autonomous vehicle [4].</div>
+&nbsp;
+
+# **4. 3D Mapping**
+<div align="justify">3D mapping is a process in robotics that involves creating a three-dimensional representation of an environment. Unlike traditional 2D mapping, which only captures flat layouts, 3D mapping provides a full representation of the environment. 3D mapping is crucial in applications such as autonomous navigation, object detection, and obstacle avoidance, which require accuracy and a deep understanding of depth for effective robot operation. Robotic systems usually utilize LIDAR sensors and cameras to create 3D maps of environments. These sensors provide distance, depth, and visual data to robotic systems for constructing maps of the environment. In this context, ROS (Robot Operating System) is crucial. ROS provides frameworks and tools for integrating sensors and processing 3D mapping data. The most commonly used technique for this purpose is SLAM (Simultaneous Localization and Mapping). SLAM enables robots to build a 3D map of their environment while simultaneously tracking their own location within it. By utilizing SLAM algorithms, robots can navigate unknown spaces and adapt to changing environments. This combination of ROS and SLAM, along with data from LIDAR sensors and cameras, allows robotic systems to construct accurate and dynamic 3D maps essential for autonomous tasks.</div>
+&nbsp;
+
+## **4.1. What is ROS?**
+
+<div align="justify">ROS (Robot Operating System) is an open-source robotics middleware suite. ROS is not an operating system. ROS is a set of software frameworks for robot software development. It provides tools for managing different hardwares and computers working together with hardware abstraction, low-level device control, message passing and hardware management. </div>
+&nbsp;
+
+<div align="justify">ROS processes are represented as nodes in a graph structure connected by edges called topics. Nodes can represent various components in a robotic system such as sensors, services, actuators, and decision-making units. ROS nodes can pass messages to other ones through a publish-subscribe model. Nodes can publish messages to specific topics, and other parts of the system can subscribe to these topics to receive the data in real-time [14].</div>
+&nbsp;
+
+### **4.1.1. The Role of ROS in 3D Mapping**
+
+<div align="justify">The ROS has an important role in 3D mapping by providing the frameworks for managing the SLAM algorithm. ROS facilitates the deployment and operation of SLAM algorithms through its middleware capabilities. Specifically, ROS enables the following key functions in 3D mapping:</div>
+
+&nbsp;
+
+>**Sensor Integration and Data Processing:** 
+
+<div align="justify">ROS can handle and synchronize multiple data sources such as sensors and cameras. ROS will configure, process and forward the data to nodes that handle the SLAM algorithm.</div>
+
+&nbsp;
+
+>**SLAM Algorithms Frameworks:** 
+
+<div align="justify">ROS provides the structured environment  to implement various SLAM algorithms, such as GMapping, Hector SLAM, Karto SLAM, and RTAB-Map. These frameworks use sensor and camera data for building 3D maps with SLAM algorithms.</div>
+
+&nbsp;
+
+>**Simulation Environment:** 
+
+<div align="justify">The ROS includes simulation frameworks like Gazebo. This simulation environment enables the testing of SLAM algorithms with virtual settings. This capability of ROS enables the replicate real-world conditions in simulation before deploying the hardware.</div>
+
+&nbsp;
+
+>**Loop Closure:** 
+
+<div align="justify">Loop closure basically helps a robot understand that an object has already been visited, and therefore the robot will update its location and the map accordingly. The ROS mapping frameworks can detect loop closures [15].</div>
+
+&nbsp;
+
+## **4.2. What is SLAM?**
+
+
+<div align="justify">Simultaneous Localization and Mapping (SLAM) was first coined as a term in a scientific paper presented at the 1995 International Robotics Research Symposium. The Simultaneous Localization and Mapping problem asks if it is possible for a robot to be placed at an unknown location in an unknown environment and for the robot to incrementally build a consistent map of this environment while simultaneously determining its location within this map.</div>
+
+&nbsp;
+
+
+<div align="justify">The basis of the SLAM is Bayesian Probability, as it provides a way to update beliefs with respect to new information. In SLAM, the robot constantly refines its understanding of its position and the map as it gathers more observations. Bayesian probability helps by combining prior beliefs (the robot’s current estimate of where it and the landmarks are) with new evidence (sensor readings or movement data) to produce an updated belief. Bayes Theorem is used for calculate the posterior probability which is: </div>
+
+&nbsp;
+
+$$
+P(x_k, m \mid Z_{0:k}, U_{0:k}, x_0) = \frac{P(Z_{0:k} \mid x_k, m) \cdot P(x_k, m \mid U_{0:k}, x_0)}{P(Z_{0:k} \mid U_{0:k}, x_0)}
+$$
+
+&nbsp;
+
+where:
+
+&nbsp;
+
+<div align="justify">
+ 
+**P(xk,m∣Z0:k,U0:k,x0)** 
+is the posterior:  An updated, more refined belief of the robot’s position and the map after incorporating new observations.</div>
+&nbsp;
+
+<div align="justify">P(Z0:k∣xk,m) is the likelihood:  The probability of observing the new sensor data if the current estimate were correct.</div>
+&nbsp;
+
+<div align="justify">P(xk,m∣U0:k,x0) is the prior: The initial probability of the robot’s state and map before incorporating the latest observations.</div>
+&nbsp;
+
+
+<div align="justify">P(Z0:k∣U0:k,x0) is the evidence: The normalization factor that adjusts the overall probability distribution, ensuring that the updated beliefs about the robot's position and map are valid and sum to 1.</div>
+&nbsp;
+
+
+<div align="justify">As well as The Bayes Probability, The Kalman Filter also helps  SLAM to predict and correct the robot’s estimates of its location and the map. The Kalman Filter works recursively therefore, The robot will update its estimates step by step as new data comes in, which is essential for real-time navigation. Kalman Filter will predict the new state of the robot (location and map) with respect to previous state and movement commands.  When a robot observes a new landmark, the Kalman filter compares this observation with its prediction. If there’s a difference between the prediction and the observation, the Kalman filter adjusts the estimate. Also the Kalman filter also maintains a covariance matrix that represents the uncertainty in the robot's estimate of both its location and the landmarks. This matrix grows or shrinks based on how much new information comes in [16].</div>
+&nbsp;
+
+## **4.3. Analyses of ROS based SLAM Algorithms**
+
