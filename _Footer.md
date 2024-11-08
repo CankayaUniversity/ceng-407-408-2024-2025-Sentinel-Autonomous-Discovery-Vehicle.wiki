@@ -1,1 +1,1 @@
-<h4 align="center"> Sentinel: Autonomous Discovery Vehicle @ 2024</h4>
+<h3 align="center"> Sentinel: Autonomous Discovery Vehicle @ 2024</h3>
