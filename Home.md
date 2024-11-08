@@ -1,6 +1,6 @@
 <h1 align="center"> Sentinel: Autonomous Discovery Vehicle </h1>
 
-<h2 align= "center"> Welcome to the CENG-407-408-2024-2025-Sentinel-Autonomous-Discovery-Vehicle wikİ! </h2>
+<h2 align= "center"> Welcome to the CENG-407-408-2024-2025-Sentinel-Autonomous-Discovery-Vehicle wiki! </h2>
 
 
 ### Project Description
