@@ -11,7 +11,6 @@
 
 ## **2.1 What is LIDAR**
 <div align="justify" >
-![figure2](https://github.com/user-attachments/assets/d010348a-957d-45b3-b9c9-e6be3fe939bd)
 	The LIDAR (Light detection and ranging) utilizes the laser phenomenon to detect objects. The sensor emits laser pulses (aka light beams) to the surrounding environment, the reflected lights are captured by the sensor. After that, the light speed and time elapsed is used to calculate distance from the object by the LIDAR sensor [2].  </div>
 &nbsp;
 
