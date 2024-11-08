@@ -24,3 +24,6 @@ The Sentinel is designed to autonomously explore and navigate unknown environmen
 
 ### Advisor
 * Assist. Prof. Dr. Serdar ARSLAN
+
+### Documents
+[Project Work Plan](https://github.com/CankayaUniversity/ceng-407-408-2024-2025-Sentinel-Autonomous-Discovery-Vehicle/wiki/Project-Work-Plan)
