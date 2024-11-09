@@ -124,6 +124,8 @@ _Figure 3: Bug2 Algorithm_
 <div align="justify">The advantages of the RRT algorithm lies in its speed and ease of implementation, It is relatively fast compared to other path planning algorithms. Its main cost is the search for closest neighbor, which becomes more computationally intensive as the number of generated vertices increases [10].</div>
 &nbsp;
 
+![image](https://github.com/user-attachments/assets/f28df367-bbcf-4607-a1b8-da9d01f39756)
+
 _Figure 4: Rapidly-Exploring Random Tree_
 
 ## **3.5. Genetic Algorithm**
