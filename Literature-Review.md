@@ -39,11 +39,15 @@ There are different variations, like Bug1 and Bug2:
 &nbsp;
 
 ![bug1](https://github.com/user-attachments/assets/726d9140-e8d0-42fc-aa26-631371f63742)
+
+&nbsp;
 _Figure 2: Bug1 Algorithm_
 * Bug2: The robot follows the obstacle boundary only until it finds a point on the line between its start and the goal.
 &nbsp;
 
 ![bug2](https://github.com/user-attachments/assets/1d1fb8d1-e9b2-48d9-a709-d5bd30fe1e90)
+
+&nbsp;
 _Figure 3: Bug2 Algorithm_
 
 ### **2.3.2 Probabilistic Road map (PRM) Algorithm**
