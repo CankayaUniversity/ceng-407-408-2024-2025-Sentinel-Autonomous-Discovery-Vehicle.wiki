@@ -316,15 +316,21 @@ _Figure 6: YOLO_
 
 &nbsp;
 
+![image](https://github.com/user-attachments/assets/8d3ad5a4-aa56-4575-9f53-22f2c3425521)
+
 _Figure 7: HURBA UI_
 
 ## **6.2. 3D-printed robot that uses SLAM for autonomous navigation**
 <div align="justify">Another example project is a 3D-printed robot [25] that uses the SLAM (Simultaneous Localization and Mapping) algorithm to navigate autonomously. This Project also uses ROS and LIDAR to map its surroundings and find its way. However, the project only maps the environment in 2D, which means that objects inside that environment are not detected and classified. In ROS, there can be many nodes where users can write and run scripts, and data can be sent to other ROS applications via publisher nodes. Subscriber nodes can receive messages sent from publisher nodes, so that data from the publisher, which is the robot, can be processed on the remote desktop. In this project, instead of Raspberry Pi, they used Nvidia Jetson Nano, which is more expensive and powerful than Raspberry Pi. Since it is more powerful, they processed the data on that robot and did not send it through publisher nodes. In our project, we aim to send the data to a remote computer so that the data can be processed more efficiently and thus reduce the stress on the robot. The parts of the SLAM configuration with ROS are explained in detail on the project website. For example, the localization and mapping algorithm mainly uses three core frames. They are map, odom and base_link. Map is the frame that represents the real-world environment where the robot should be fixed; odom is the frame that remains fixed relative to the robot's initial position and is used to depict the robot's odometry location estimate. base_link is the frame that represents the robot's location. The map to odom transformation is calculated by the localization node, which mainly depicts the alignment between the sensor data and the incorrect odometry data over time [26]. In this project, they implemented the odom to baselink transformation, representing the difference between the estimated current position and orientation and the real ones.</div>
 &nbsp;
 
+![image](https://github.com/user-attachments/assets/81180e5a-1853-4772-bb60-27a62bcee7ab)
+
 _Figure 8: Generated Map_
 
 &nbsp;
+
+![image](https://github.com/user-attachments/assets/a477409c-a7a7-4938-89d4-aadb6f3efcc7)
 
 _Figure 9: 3D Model Car_
 
