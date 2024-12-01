@@ -29,4 +29,5 @@ The Sentinel is designed to autonomously explore and navigate unknown environmen
 [Project Work Plan](https://github.com/CankayaUniversity/ceng-407-408-2024-2025-Sentinel-Autonomous-Discovery-Vehicle/wiki/Project-Work-Plan)
 
 [Literature Review](https://github.com/CankayaUniversity/ceng-407-408-2024-2025-Sentinel-Autonomous-Discovery-Vehicle/wiki/Literature-Review)
-[Software Requirement Specification] (https://github.com/CankayaUniversity/ceng-407-408-2024-2025-Sentinel-Autonomous-Discovery-Vehicle/wiki/SRS-Document)
+
+[Software Requirement Specification](https://github.com/CankayaUniversity/ceng-407-408-2024-2025-Sentinel-Autonomous-Discovery-Vehicle/wiki/SRS-Document)
