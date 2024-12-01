@@ -34,3 +34,33 @@ In summary, users can control the movement of the vehicle, view images from the 
 **3D Mapping:** The system can create a 3D map of the environment using RTAB-Map, similar to how 2D mapping is performed. However, 3D mapping includes additional considerations. During the mapping process, image data from a camera integrated with a LiDAR sensor is placed on the map based on distance and angle. Unlike 2D mapping, which primarily considers distances along the x-axis, 3D mapping also incorporates distances along the y-axis, resulting in a three-dimensional representation of the environment.
 
 **Object Detection:** The system can perform real-time object detection in an unknown environment using a Pi Camera Module 3 mounted on the vehicle. It utilizes a deep learning-based object detection framework YOLO (You Only Look Once), integrated into ROS2 to identify and classify objects in the surroundings. The system processes the camera's video feed to detect objects considering their position and size in the environment.
+
+# **3. Requirement Specification**
+ 
+## **3.1. External Interface Requirements**
+
+### **3.1.3. Software Interface**
+
+<div align="justify">The Sentinel uses a client-server architecture. The client runs on the Raspberry Pi 5 and uses Ubuntu as the operating system to support the ROS environment. The server runs on a remote computer. This architecture facilitates communication between the Raspberry Pi and the remote computer to control system movement based on camera and sensor data.</div>
+
+#### **3.1.3.1. Sensor and Camera Interface**
+
+<div align="justify">The Raspberry Pi, as the client, is responsible for capturing the required data, such as camera and sensor information. The captured data will be transmitted to the server for processing. As an input, the client will capture data at a constant frequency and stream it to the server. The sensor data will be in a structured format compatible with ROS messages. The camera data will be sent to the server after being compressed to reduce the image size and facilitate faster communication.</div>
+
+#### **3.1.3.2. Movement Control Interface**
+
+<div align="justify">The Sentinel supports both manual and autonomous movement. The movement control system is handled by ROS on the server. Manual movement includes two control systems: keyboard and joystick. In the keyboard system, when certain keys are pressed, the server sends the appropriate movement messages, such as 'Forward.' Similarly, in the joystick system, movement messages are sent, but the joystick also includes a coefficient that specifies how far the system will move. For autonomous movement, the server uses ROS to process the sensor and camera data, plan the best path for movement, and send the appropriate movement message to the client to move.</div>
+
+#### **3.1.3.3. ROS Node Architecture**
+
+<div align="justify">Both server and client will run on separate ROS nodes that interact with each other through publisher/subscriber architecture. </div>
+&nbsp;
+
+**Client:**
+* **Sensor Nodes:** Collects the necessary sensor and camera data and publishes it to the ROS topic.
+* **Movement Nodes:** Receive movement commands (either from manual and autonomous) and send signals to the vehicle’s actuators.
+
+**Server:**
+* **Sensor Processing Nodes:** Process the camera and sensor data to detect obstacles, identify the vehicle environment.
+* **Path Planning Nodes:** Uses the path planning algorithms to optimize the movement of the vehicle.
+* **Control Nodes:** Sends movement instructions to client based on the processed data and planned path.
