@@ -27,6 +27,15 @@ In summary, users can control the movement of the vehicle, view images from the 
 
 In the below table, we stated what are the features of our vehicle, summarized explanation, and which tools we will use as hardware.
 
+&nbsp;
+
+| **Task**                 | **Definition**                                                                                  | **Hardware Tools**                                                                                   |
+|:----------------------:|:-----------------------------------------------------------------------------------------------:|:--------------------------------------------------------------------------------------------------:|
+| Manual Driving       | The Sentinel shall operate by a user from <br>a remote computer with a joystick or keyboard.      | - Raspberry Pi 5 <br> - Remote Computer <br> - Joystick or Keyboard <br> - 4 x motor <br> - Vehicle Chassis & tires <br> - L298N Motor Driver |
+| Autonomous Driving   | The Sentinel shall operate by itself <br>while considering the ROS2 outputs.                      | - Raspberry Pi 5 <br> - Remote Computer <br> - YDLidar X2 <br> - 4 x motor <br> - Vehicle Chassis & tires <br> - L298N Motor Driver |
+| 3D Mapping           | The Sentinel shall autonomously map unknown<br> environments using ROS2's framework RTAB-Map.     | - Raspberry Pi 5 <br> - Remote Computer <br> - YDLidar X2 <br> - Pi Camera Module 3             |
+| Object Detection     | The Sentinel shall classify the <br>objects at unknown environments.                              | - Raspberry Pi 5 <br> - Remote Computer <br> - Pi Camera Module 3                               |
+| Real Time Data Stream| The Sentinel shall stream gathered camera and<br> lidar data to remote computer and web applications. | - Raspberry Pi 5 <br> - YDLidar X2 <br> - Pi Camera Module 3                                    |
 
 ## 2.3 Product Functions
 
