@@ -94,3 +94,48 @@ In the below table, we stated what are the features of our vehicle, summarized e
 * **Sensor Processing Nodes:** Process the camera and sensor data to detect obstacles, identify the vehicle environment.
 * **Path Planning Nodes:** Uses the path planning algorithms to optimize the movement of the vehicle.
 * **Control Nodes:** Sends movement instructions to client based on the processed data and planned path.
+
+## **3.3. Non-Functional Requirements**
+
+### **3.3.1. Performance Requirements**
+
+| Performance Requirements |                                                                                     Description                                                                                     |
+|:------------------------:|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
+|       Response Time      | While real-time video is displayed and path planning algorithms are running, response time must be lower than 1 second. The system must work nearly real-time.                      |
+|      Error Handling      | If an unknown error occurs, the system should restart itself, or the car must be returned to the starting location.                                                                 |
+|         Workload         | The system must handle multiple sub-systems that are running same time. Path planning, video streaming, 2D and 3D mapping, and object classification will be done at the same time. |
+|        Scalability       | Our vehicle will be controlled by a remote computer. Only one server can work on a vehicle at the same time. System shouldn’t crash for any scalability issues.                     |
+| Application Requirements | The remote server should have 1 GB ram available and a 4 GB graphics card to process images. The remote server CPU must be able to perform multi-processing.                        |
+
+### **3.3.2. Safety Requirements**
+
+|    Safety Requirements   |                                                                          Description                                                                         |
+|:------------------------:|:------------------------------------------------------------------------------------------------------------------------------------------------------------:|
+|     Damage Preventing    | The vehicle must make quick and effective maneuvers to avoid obstacles and harmful objects to avoid getting or doing damage.                                 |
+|      Error Reporting     | Every system report must be reported in under 2 seconds. Every crucial report must be reported in under 1 second.                                            |
+|     Switchable Modes     | The system must allow its user to switch modes between autonomous and manual driving, so that the user can take over the errors.                             |
+|    Obstacle Detection    | The system must detect obstacles with high accuracy.                                                                                                         |
+
+
+### **3.3.3. Security Requirements**
+
+| Security Requirements |                                                  Description                                                  |
+|:---------------------:|:-------------------------------------------------------------------------------------------------------------:|
+|      Wifi Access      | The connected wifi must be encrypted with a secure password and the mustword must be hidden from the public.  |
+| Server Setting & Keys | The server settings and access keys must be protected.                                                        |
+
+### **3.3.4. Software Quality Attributes**
+
+| Software Quality Attributes |                                                          Description                                                         |
+|:---------------------------:|:----------------------------------------------------------------------------------------------------------------------------:|
+|         Reliability         | The system shouldn’t produce errors in normal conditions and complete the task successfully.                                 |
+|          Robustness         | Under heavy environmental conditions the vehicle must be able to complete its tasks.                                         |
+|         Portability         | The system should work on Ubuntu and the server should work on Windows.                                                      |
+|         Correctness         | Accuracy of predicting obstacles, classifying objects and created map must be over 85%.                                      |
+|         Learnability        | The usage of the system should be easy to understand for a strange user. Users must understand the concept in under 2 hours. |
+|       Maintainability       | After critical error occurs, the system must restart itself without any loss of information.                                 |
+|         Testability         | The system must be tested on the different areas and different environmental conditions.                                     |
+|          Efficiency         | The system should use it resources effectively.                                                                              |
+|          Usability          | The vehicle should be controlled by a joystick or keyboard from a remote server.                                             |
+|           Autonomy          | The car must complete its tasks without human interruption.                                                                  |
+|        Modifiability        | The system may be updated, or new features will be added in the future. The system design must allow these changes.          |
