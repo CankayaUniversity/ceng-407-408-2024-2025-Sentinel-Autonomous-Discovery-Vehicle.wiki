@@ -95,6 +95,20 @@ In the below table, we stated what are the features of our vehicle, summarized e
 * **Path Planning Nodes:** Uses the path planning algorithms to optimize the movement of the vehicle.
 * **Control Nodes:** Sends movement instructions to client based on the processed data and planned path.
 
+### **3.1.4. Communication Interface**
+
+<div align="justify">	The remote server and the vehicle are communicating with Wi-Fi technology. They must be on the same network. They will send and receive messages with the ROS publisher-subscriber model. 
+</div>
+&nbsp;
+<div align="justify">
+In other words, the publisher-subscriber model is one such communication paradigm in ROS (especially robot operating system), which is helpful in disseminating the information between nodes by way of messages. A broadcaster permits many nodes to exchange a few pieces of data-sensor readings, control signals, or any other kind of information-as belonging to one type or topic. Thus, one node may publish sensor data to be used by other nodes. A subscriber is one who "listens" to a certain topic-another way of saying, broadcast signals received-which enables the node to use and process the data streamed upon broadcast to make judgment calls or operate actuators.
+</div>
+&nbsp;
+<div align="justify">
+Such aforementioned messages exist on topics acting as named communication ports through which competing publishers and subscribers send their messages. Messages are structured as pieces of data, containing several fields, such as numeric or text fields, and according to the demands of a given application, it is important because the model is decoupling. Publishers and subscribers independently will operate here. There can be more than one publisher and subscribers communicating over a particular topic, and they don't have to know about each other's existence: It ensures a much more modular and flexible design 
+. </div>
+&nbsp;
+
 ## **3.3. Non-Functional Requirements**
 
 ### **3.3.1. Performance Requirements**
