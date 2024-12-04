@@ -145,6 +145,69 @@ Such aforementioned messages exist on topics acting as named communication ports
 . </div>
 &nbsp;
 
+## **3.2. Functional Requirements**
+
+### **3.2.3. Manual Mapping**
+
+|               Use Case Number              |                                                         |
+|:------------------------------------------:|---------------------------------------------------------|
+|                Use Case Name               |                    Keyboard Movement                    |
+|             Related Use Cases              |                                                         |
+|                 Description                | User sends movement data to the server with a keyboard. |
+|                   Inputs                   |                        Keystroke                        |
+|                   Source                   |                           User                          |
+|                Precondition                |   Server must be on and connected to the working car.   |
+|                Postcondition               |      Sentinel will move into the desired direction.     |
+|                  Scenario                  | Manual mapping Manual control in unexpected situation   |
+| Exceptional Situations & Alternative Flows |                            -                            |
+
+|               Use Case Number              |                                                          |
+|:------------------------------------------:|----------------------------------------------------------|
+|                Use Case Name               |                     Joystick Movement                    |
+|             Related Use Cases              |                                                          |
+|                 Description                | User sends movement data to the server with a joystick . |
+|                   Inputs                   |                    Joystick Movements                    |
+|                   Source                   |                           User                           |
+|                Precondition                |    Server must be on and connected to the working car.   |
+|                Postcondition               |      Sentinel will move into the desired direction.      |
+|                  Scenario                  | Manual mapping Manual control in unexpected situation    |
+| Exceptional Situations & Alternative Flows |                             -                            |
+
+|               Use Case Number              |                                                       |
+|:------------------------------------------:|-------------------------------------------------------|
+|                Use Case Name               |                  Set Movement Command                 |
+|             Related Use Cases              |                                                       |
+|                 Description                |       Sets current movement mode of the Sentinel      |
+|                   Inputs                   |                     Movement data                     |
+|                   Source                   |                          User                         |
+|                Precondition                |  Server must be on and connected to the working car.  |
+|                Postcondition               |     Sentinel will move into the desired direction.    |
+|                  Scenario                  | Manual mapping Manual control in unexpected situation |
+| Exceptional Situations & Alternative Flows |                           -                           |
+
+|               Use Case Number              |                                                                              |
+|:------------------------------------------:|------------------------------------------------------------------------------|
+|                Use Case Name               |                                 Create 2D Map                                |
+|             Related Use Cases              |                                                                              |
+|                 Description                |                       Creates 2D map using sensor data.                      |
+|                   Inputs                   |                                  Sensor data                                 |
+|                   Source                   |                                   Sentinel                                   |
+|                Precondition                | Server must be on and connected to the working car. Sensors must be working. |
+|                Postcondition               |                                       -                                      |
+|                  Scenario                  | Manual mapping Autonomous mapping                                            |
+| Exceptional Situations & Alternative Flows |                                       -                                      |
+
+|               Use Case Number              |                                                                              |
+|:------------------------------------------:|------------------------------------------------------------------------------|
+|                Use Case Name               |                                 Create 3D Map                                |
+|             Related Use Cases              |                                                                              |
+|                 Description                |               Creates 3D map using sensor data and camera data.              |
+|                   Inputs                   |                          Sensor data and camera data                         |
+|                   Source                   |                                   Sentinel                                   |
+|                Precondition                | Server must be on and connected to the working car. Sensors must be working. |
+|                Postcondition               |                                       -                                      |
+|                  Scenario                  | Manual mapping Autonomous mapping                                            |
+| Exceptional Situations & Alternative Flows |                                       -                                      |
 ## **3.3. Non-Functional Requirements**
 
 ### **3.3.1. Performance Requirements**
@@ -189,3 +252,8 @@ Such aforementioned messages exist on topics acting as named communication ports
 |          Usability          | The vehicle should be controlled by a joystick or keyboard from a remote server.                                             |
 |           Autonomy          | The car must complete its tasks without human interruption.                                                                  |
 |        Modifiability        | The system may be updated, or new features will be added in the future. The system design must allow these changes.          |
+
+# 4. Use Cases
+
+## 4.3. Manual Mapping
+![Blank diagram (5)](https://github.com/user-attachments/assets/49cd9843-738e-41ea-b607-087e08c5d8b9)
