@@ -147,7 +147,18 @@ Such aforementioned messages exist on topics acting as named communication ports
 
 ## **3.2. Functional Requirements**
 
-### **3.2.3. Manual Mapping**
+| Use Case Numbers                              | SRS/4.1                                                                                                                                     |
+|-----------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|
+| Use Case Name                                 | Get Movement Command                                                                                                                        |
+| Related Use Cases                             | Set Movement Command                                                                                                                        |
+| Description                                   | Sentinel gets the movement command from Remote Computer System or User at the Remote Computer                                               |
+| Inputs                                        | Movement Command                                                                                                                            |
+| Source                                        | Remote Computer System                                                                                                                      |
+| Precondition                                  | Connection between the Remote Computer System and Sentinel must be stable                                                                   |
+| Post Condition                                | Sentinel gets the movement command from the Remote Computer System                                                                          |
+| Scenario                                      | 1- The Remote Computer System or the User at the Remote Computer System sends the movement command<br>2- Sentinel gets the movement command |
+| Exceptional Situations &<br>Alternative Flows | Sentinel gets the movement command                                                                                                          |
+
 
 |               Use Case Number              |                                                         |
 |:------------------------------------------:|---------------------------------------------------------|
