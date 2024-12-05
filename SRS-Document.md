@@ -157,7 +157,7 @@ Such aforementioned messages exist on topics acting as named communication ports
 | Precondition                                  | Connection between the Remote Computer System and Sentinel must be stable                                                                   |
 | Postcondition                                 | Sentinel gets the movement command from the Remote Computer System                                                                          |
 | Scenario                                      | 1- The Remote Computer System or the User at the Remote Computer System sends the movement command<br>2- Sentinel gets the movement command |
-| Exceptional Situations &<br>Alternative Flows | Sentinel gets the movement command                                                                                                          |
+| Exceptional Situations &<br>Alternative Flows | Connection between the Remote Computer System and Sentinel might be lost, Sentinel stops until the connection is re-established                                                                                                          |
 
 
 | Use Case Numbers                              | SRS/4.1                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
@@ -232,6 +232,36 @@ Such aforementioned messages exist on topics acting as named communication ports
 |                Postcondition               |                                       -                                      |
 |                  Scenario                  | Manual mapping Autonomous mapping                                            |
 | Exceptional Situations & Alternative Flows |                                       -                                      |
+
+
+
+| Use Case Numbers                           | SRS/4.3                                                                                                                                 |
+|--------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------|
+| Use Case Name                              | Process Data                                                                                                                            |
+| Related Use Cases                          | Get Data From ROS Node                                                                                                                  |
+| Description                                | Process the collected sensor and camera data, then synchronize and calibrate the camera data with the sensor data.                      |
+| Inputs                                     | Sensor and camera data                                                                                                                  |
+| Source                                     | Remote Control System                                                                                                                   |
+| Precondition                               | Server, sensors and camera must be available.                                                                                           |
+| Postcondition                              | The processed data must be valid for creating 2D and 3D maps, as well as for path planning.                                             |
+| Scenario                                   | 1. Get collected data from client<br>2. Synchronize data flow between camera and sensors<br>3. Calibrate camera data with other sensors |
+| Exceptional Situations &<br> Alternative Flows |  The incoming data from sensors and camera might be lost during transmission. The system attempts to retransmit the lost data.          |
+
+| Use Case Numbers                           | SRS/4.1, SRS/4.4                                                                                                                            |
+|--------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|
+| Use Case Name                              | Path Planning                                                                                                                               |
+| Related Use Cases                          | Process Data, Get Data From ROS Node, Set Movement Command                                                                                  |
+| Description                                | Plan the path and movement using path planning algorithms based on the collected and calibrated data.                                       |
+| Inputs                                     | Calibrated sensor and camera data                                                                                                           |
+| Source                                     | Remote Control System                                                                                                                       |
+| Precondition                               | Server and sensors must be available. Camera and sensor data must be processed                                                              |
+| Postcondition                              | Planned path must be reachable by The Sentinel                                                                                              |
+| Scenario                                   | 1. Runs path planning algorithms according to processed data<br>2. Find best paths                                                          |
+| Exceptional Situations &<br> Alternative Flows | Generated moves may be invalid, or the planned map might be unreachable. The system recalculates the map and adjusts the moves accordingly. |
+
+
+
+
 ## **3.3. Non-Functional Requirements**
 
 ### **3.3.1. Performance Requirements**
@@ -284,3 +314,8 @@ Such aforementioned messages exist on topics acting as named communication ports
 
 ## 4.3. Manual Mapping
 ![Blank diagram (5)](https://github.com/user-attachments/assets/49cd9843-738e-41ea-b607-087e08c5d8b9)
+
+## 4.4. Autonomous Mapping
+![Autonomous Mapping](https://github.com/user-attachments/assets/6fced34d-d828-49f0-9983-de3f74e8b5bb)
+
+
