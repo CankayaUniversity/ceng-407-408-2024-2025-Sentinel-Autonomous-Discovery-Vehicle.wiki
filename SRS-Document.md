@@ -142,11 +142,15 @@ In the below table, we stated what are the features of our vehicle, summarized e
 </div>
 &nbsp;
 <div align="justify">
-In other words, the publisher-subscriber model is one such communication paradigm in ROS (especially robot operating system), which is helpful in disseminating the information between nodes by way of messages. A broadcaster permits many nodes to exchange a few pieces of data-sensor readings, control signals, or any other kind of information-as belonging to one type or topic. Thus, one node may publish sensor data to be used by other nodes. A subscriber is one who "listens" to a certain topic-another way of saying, broadcast signals received-which enables the node to use and process the data streamed upon broadcast to make judgment calls or operate actuators.
+The publisher-subscriber model is a way of communicating in ROS (Robot Operating System) that helps share information between nodes using messages. In this model, a broadcaster allows multiple nodes to exchange data, such as sensor readings, control signals, or other information, by grouping it under a specific topic. For example, one node can send sensor data (publish), which other nodes can receive and use (subscribe).
 </div>
 &nbsp;
 <div align="justify">
-Such aforementioned messages exist on topics acting as named communication ports through which competing publishers and subscribers send their messages. Messages are structured as pieces of data, containing several fields, such as numeric or text fields, and according to the demands of a given application, it is important because the model is decoupling. Publishers and subscribers independently will operate here. There can be more than one publisher and subscribers communicating over a particular topic, and they don't have to know about each other's existence: It ensures a much more modular and flexible design 
+A subscriber is like a listener that tunes in to a specific topic. It receives the messages broadcasted on that topic and processes the data to make decisions or control devices. Topics act as communication channels with names where publishers send messages and subscribers receive them.
+. </div>
+&nbsp;
+<div align="justify">
+Messages are structured pieces of data containing fields, like numbers or text, based on the application's needs. This model is important because it keeps publishers and subscribers independent. They can work without knowing about each other, which makes the system more flexible and modular. Multiple publishers and subscribers can communicate over the same topic without interfering with each other.
 . </div>
 &nbsp;
 
@@ -238,67 +242,65 @@ Such aforementioned messages exist on topics acting as named communication ports
 | Exceptional Situations & Alternative Flows | The web application may stop working, and in this case, the latest data cannot be seen. In this situation web server should be restarted. |
 
 
-|               Use Case Number              |                                                         |
-|:------------------------------------------:|---------------------------------------------------------|
-|                Use Case Name               |                    Keyboard Movement                    |
-|             Related Use Cases              |                                                         |
-|                 Description                | User sends movement data to the server with a keyboard. |
-|                   Inputs                   |                        Keystroke                        |
-|                   Source                   |                           User                          |
-|                Precondition                |   Server must be on and connected to the working car.   |
-|                Postcondition               |      Sentinel will move into the desired direction.     |
-|                  Scenario                  | Manual mapping Manual control in unexpected situation   |
-| Exceptional Situations & Alternative Flows |                            -                            |
+| Use Case Numbers                           | SRS/4.1, SRS/4.3                                                                                                                |
+|--------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------|
+| Use Case Name                              | Keyboard Movement                                                                                                               |
+| Related Use Cases                          | Get Movement Command, Change Movement Mode                                                                                      |
+| Description                                | User sends movement data to the server with a keyboard.                                                                         |
+| Inputs                                     | Keystroke                                                                                                                       |
+| Source                                     | User                                                                                                                            |
+| Precondition                               | Server must be on and connected to the working car.                                                                             |
+| Postcondition                              | Sentinel will move into the desired direction.                                                                                  |
+| Scenario                                   | User will press one of the movement keys on keyboard (w,a,s,d) Server will recognize pressed key                                |
+| Exceptional Situations & Alternative Flows | Connection between the Remote Computer System and Sentinel might be lost, Sentinel stops until the connection is re-established |
 
-|               Use Case Number              |                                                          |
-|:------------------------------------------:|----------------------------------------------------------|
-|                Use Case Name               |                     Joystick Movement                    |
-|             Related Use Cases              |                                                          |
-|                 Description                | User sends movement data to the server with a joystick . |
-|                   Inputs                   |                    Joystick Movements                    |
-|                   Source                   |                           User                           |
-|                Precondition                |    Server must be on and connected to the working car.   |
-|                Postcondition               |      Sentinel will move into the desired direction.      |
-|                  Scenario                  | Manual mapping Manual control in unexpected situation    |
-| Exceptional Situations & Alternative Flows |                             -                            |
+| Use Case Numbers                           | SRS/4.1, SRS/4.3                                                                                                                |
+|--------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------|
+| Use Case Name                              | Joystick Movement                                                                                                               |
+| Related Use Cases                          | Get Movement Command, Change Movement Mode                                                                                      |
+| Description                                | User sends movement data to the server with a joystick.                                                                         |
+| Inputs                                     | Joystick Movements                                                                                                              |
+| Source                                     | User                                                                                                                            |
+| Precondition                               | Server must be on and connected to the working car.                                                                             |
+| Postcondition                              | Sentinel will move into the desired direction.                                                                                  |
+| Scenario                                   | User will use joystick to move car Server will recognize movement direction and speed                                           |
+| Exceptional Situations & Alternative Flows | Connection between the Remote Computer System and Sentinel might be lost, Sentinel stops until the connection is re-established |
 
-|               Use Case Number              |                                                       |
-|:------------------------------------------:|-------------------------------------------------------|
-|                Use Case Name               |                  Set Movement Command                 |
-|             Related Use Cases              |                                                       |
-|                 Description                |       Sets current movement mode of the Sentinel      |
-|                   Inputs                   |                     Movement data                     |
-|                   Source                   |                          User                         |
-|                Precondition                |  Server must be on and connected to the working car.  |
-|                Postcondition               |     Sentinel will move into the desired direction.    |
-|                  Scenario                  | Manual mapping Manual control in unexpected situation |
-| Exceptional Situations & Alternative Flows |                           -                           |
+| Use Case Numbers                           | SRS/4.1, SRS/4.3                                                                                                                |
+|--------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------|
+| Use Case Name                              | Set Movement Command                                                                                                            |
+| Related Use Cases                          | Get Movement Command, Change Movement Mode                                                                                      |
+| Description                                | Sets current movement mode of the Sentinel                                                                                      |
+| Inputs                                     | Movement data                                                                                                                   |
+| Source                                     | User                                                                                                                            |
+| Precondition                               | Server must be on and connected to the working car.                                                                             |
+| Postcondition                              | Sentinel will move into the desired direction.                                                                                  |
+| Scenario                                   | Server gets movement data from keyboard or joystick Server will send Sentinel related movement command                          |
+| Exceptional Situations & Alternative Flows | Connection between the Remote Computer System and Sentinel might be lost, Sentinel stops until the connection is re-established |
 
-|               Use Case Number              |                                                                              |
-|:------------------------------------------:|------------------------------------------------------------------------------|
-|                Use Case Name               |                                 Create 2D Map                                |
-|             Related Use Cases              |                                                                              |
-|                 Description                |                       Creates 2D map using sensor data.                      |
-|                   Inputs                   |                                  Sensor data                                 |
-|                   Source                   |                                   Sentinel                                   |
-|                Precondition                | Server must be on and connected to the working car. Sensors must be working. |
-|                Postcondition               |                                       -                                      |
-|                  Scenario                  | Manual mapping Autonomous mapping                                            |
-| Exceptional Situations & Alternative Flows |                                       -                                      |
+| Use Case Numbers                           | SRS/4.3, SRS/4.4                                                                        |
+|--------------------------------------------|-----------------------------------------------------------------------------------------|
+| Use Case Name                              | Create 2D Map                                                                           |
+| Related Use Cases                          | Publish Data to ROS Node,Get Data From ROS Node                                         |
+| Description                                | Creates 2D map using sensor data                                                        |
+| Inputs                                     | Sensor data                                                                             |
+| Source                                     | Sentinel                                                                                |
+| Precondition                               | Server must be on and connected to the working car. Sensors must be working.            |
+| Postcondition                              | Accurate 2D map must be created.                                                        |
+| Scenario                                   | The remote server will process sensor data. Then, the remote server will create the map using the data with built-in library RTAB-Map |
+| Exceptional Situations & Alternative Flows | -                                                                                       |
 
-|               Use Case Number              |                                                                              |
-|:------------------------------------------:|------------------------------------------------------------------------------|
-|                Use Case Name               |                                 Create 3D Map                                |
-|             Related Use Cases              |                                                                              |
-|                 Description                |               Creates 3D map using sensor data and camera data.              |
-|                   Inputs                   |                          Sensor data and camera data                         |
-|                   Source                   |                                   Sentinel                                   |
-|                Precondition                | Server must be on and connected to the working car. Sensors must be working. |
-|                Postcondition               |                                       -                                      |
-|                  Scenario                  | Manual mapping Autonomous mapping                                            |
-| Exceptional Situations & Alternative Flows |                                       -                                      |
-
-
+| Use Case Numbers                           | SRS/4.3, SRS/4.4, SRS/4.5                                                                                                                   |
+|--------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|
+| Use Case Name                              | Create 3D Map                                                                                                                               |
+| Related Use Cases                          | Create 2D Map, Publish Data to ROS Node,Get Data From ROS Node                                                                              |
+| Description                                | Creates 3D map using sensor data and camera data.                                                                                           |
+| Inputs                                     | Sensor data and camera data                                                                                                                 |
+| Source                                     | Sentinel                                                                                                                                    |
+| Precondition                               | Server must be on and connected to the working car. Sensors must be working.                                                                |
+| Postcondition                              | Accurate 3D map must be created.                                                                                                            |
+| Scenario                                   | Server will process sensor data and camera data Server will create the 3D map using the sensor data and camera data together using RTAB-Map |
+| Exceptional Situations & Alternative Flows | -                                                                                                                                           |
 
 | Use Case Numbers                           | SRS/4.3                                                                                                                                 |
 |--------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------|
