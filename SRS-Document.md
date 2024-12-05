@@ -177,6 +177,66 @@ Such aforementioned messages exist on topics acting as named communication ports
 | Scenario                                      | 1- The Remote Computer System or the User at the Remote Computer System sends the movement command<br>2- Sentinel gets the movement command                                                                                                                                                                                                                                                                                                                                              |
 | Exceptional Situations &<br>Alternative Flows |_Scenario 1:_<br>&nbsp;1- Initially Movement Mode is set to autonomous.<br>&nbsp;2- If user at the Remote Computer wants to move the sentinel manually, user changes the movement mode.<br>&nbsp;3- Sentinel's movement mode has been set to manual.<br>_Scenario 2:_<br>&nbsp;1- Initially Movement Mode is set to manual.<br>&nbsp;2- If user at the Remote Computer wants Sentinel to move autonomously, user changes the movement mode.<br>&nbsp;3- Sentinel's movement mode has been set to manual. |
 
+| Use Case Numbers                      | SRS/4.2, SRS/4.4                             |
+|---------------------------------------|----------------------------------------------|
+| Use Case Name                         | Collect Camera and Sensor Data               |
+| Related Use Cases                     | None                                         |
+| Description                           | System collects data from camera and sensors that are mounted on the vehicle. |
+| Inputs                                | Camera and Sensor Data.                      |
+| Source                                | Camera and Sensor hardware.                  |
+| Precondition                          | Camera and sensors must be properly mounted on vehicle hardware. |
+| Postcondition                         | The vehicle system acquires camera and sensor data. |
+| Scenario                              | 1. Camera and sensors start to work. <br> 2. Vehicle System collects the data. |
+| Exceptional Situations & Alternative Flows | If there is a hardware problem between the camera or sensor hardware and the Raspberry Pi, data acquisition stops. In this situation harware problem should be fixed.|
+
+| Use Case Numbers                               | SRS/4.1, SRS/4.2, SRS/4.3, SRS/4.4, SRS/4.5                                                                                                                                          |
+|------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Use Case Name                                  | Publish Data to ROS Node                                                                                                                                                             |
+| Related Use Cases                              | -                                                                                                                                                                                    |
+| Description                                    | System publishes collected camera and sensor data to a ROS Node.                                                                                                                     |
+| Inputs                                         | Camera and Sensor Data.                                                                                                                                                              |
+| Source                                         | Vehicle System                                                                                                                                                                       |
+| Precondition                                   | Camera and sensor data must be acquired.                                                                                                                                             |
+| Postcondition                                  | Acquired camera and sensor data publishes to ROS Node                                                                                                                                |
+| Scenario                                       | 1. System publishes the data to the ROS node while new data comes.                                                                                                                   |
+| Exceptional Situations & Alternative Flows | Connection between the Remote Computer System and Sentinel might be lost, The data transfer stops until the connection is re-established between Remote Computer System and Sentinel. In this situation the connection should be re-established |
+
+| Use Case Numbers                      | SRS/4.1, SRS/4.2, SRS/4.3, SRS/4.4, SRS/4.5 |
+|---------------------------------------|---------------------------------------------|
+| Use Case Name                         | Get Data From ROS Node                      |
+| Related Use Cases                     | -                                       |
+| Description                           | The remote computer must get published data from the ROS node. |
+| Inputs                                | -                                       |
+| Source                                | ROS Publisher Node                          |
+| Precondition                          | The camera and sensor data must be published to the ROS node. |
+| Postcondition                         | The remote computer acquires camera and sensor data. |
+| Scenario                              | 1. The remote computer gets data from the ROS node while new data is being published. |
+| Exceptional Situations & Alternative Flows |  The connection between the Remote Computer System and Sentinel might be lost.   The data transfer stops until the connection is re-established between the Remote Computer System and Sentinel. In this situation the connection should be re-established |
+
+| Use Case Numbers                      | SRS/4.2                                      |
+|---------------------------------------|----------------------------------------------|
+| Use Case Name                         | Stream Data to Web                           |
+| Related Use Cases                     | -                                        |
+| Description                           | Remote Computer streams data to web applications. |
+| Inputs                                | Camera and Sensor Data.                      |
+| Source                                | Remote Computer System                       |
+| Precondition                          | Camera and sensors are must gathered from ROS node. |
+| Postcondition                         | The web application acquires the camera and sensor data. |
+| Scenario                              | 1. UDP sockets are opened between remote computers and web applications. <br> 2. Remote computer sends the camera and sensor data through sockets. |
+| Exceptional Situations & Alternative Flows | Connection between the Remote Computer System and Sentinel might be lost. The data transfer stops until the connection is re-established between Remote Computer System and Web. In this situation the connection should be re-established |
+
+| Use Case Numbers                      | SRS/4.2                                      |
+|---------------------------------------|----------------------------------------------|
+| Use Case Name                         | Render Page                                  |
+| Related Use Cases                     | -                                         |
+| Description                           | Web application renders the page for showing new data. |
+| Inputs                                | Latest camera and sensor data.              |
+| Source                                | UDP Socket between remote computer and web application. |
+| Precondition                          | Camera and sensor data are must be sent from remote computer to web application. |
+| Postcondition                         | New data can be seen from the web page.      |
+| Scenario                              | 1. Web application acquires data from sockets. <br> 2. Renders the page for showing the last data. |
+| Exceptional Situations & Alternative Flows | The web application may stop working, and in this case, the latest data cannot be seen. In this situation web server should be restarted. |
+
 
 |               Use Case Number              |                                                         |
 |:------------------------------------------:|---------------------------------------------------------|
