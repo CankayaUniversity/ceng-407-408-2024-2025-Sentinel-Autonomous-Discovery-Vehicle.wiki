@@ -2,11 +2,11 @@
 ***
 # 1. Introduction
 
-## 1.1 Purpose of This Document
+## 1.1. Purpose of This Document
 
 <div align="justify"> The purpose of this document is to provide a detailed understanding of the scope, capabilities, functions and hardware of Sentinel. It plays an important role as it is a reference for the development team, stakeholders and other organizations involved in the development and improvement of Sentinel. This document covers the entire development lifecycle of Sentinel from concept to development. It provides a detailed description of the objectives, user interactions, vehicle motion, environment mapping and system architecture for the successful physical implementation and development of this vehicle. </div>
 
-## 1.2 Scope of The Project
+## 1.2. Scope of The Project
 
 <div align="justify"> The Sentinel idea stemmed from the development of unmanned vehicle technologies in modern warfare. In today’s world, many countries use technology in the defense industry for both self-defense and operational purposes. When these vehicles are not used, they cause many soldiers to lose their lives. For this reason, there is a great need for unmanned vehicles in war zones. For this reason, many countries are investing in these vehicles. This situation caught our interest and we decided to make an autonomous environment mapping vehicle. However, our vehicle is a proof of concept and isn’t suitable for the war zone.
 
@@ -19,6 +19,41 @@ After the map has been generated, we plan to assign jobs to the Sentinel, such a
 
 In summary, users can control the movement of the vehicle, view images from the vehicle, and view 2D and 3D maps in real time. All of this is done on a remote computer. On the other hand, Sentinel is responsible for sending sensor and camera data to the remote computer and obeying the command received from the remote computer. In the following sections of this SRS report, these functionalities and the hardware used for the vehicle will be explained in detail.
 </div>
+
+## 1.3. Glossary
+
+| Term                  | Description                                                                                                                                 |
+|-----------------------|---------------------------------------------------------------------------------------------------------------------------------------------|
+| Bags                  | A bag is a file format in ROS for storing ROS message data.                                                                                |
+| C++                   | Programming Language                                                                                                                       |
+| DC Motor              | A DC motor is an electrical motor that uses direct current (DC) to produce mechanical force. The most common types rely on magnetic forces produced by currents in the coils. |
+| DSI                   | The Display Serial Interface (DSI) is a specification by the Mobile Industry Processor Interface (MIPI) Alliance aimed at reducing the cost of display controllers in a mobile device. |
+| FPC                   | FPC connectors have been established in response to challenges in this emerging industry which calls for smaller centerline or timer distances, smaller capacity heights, and lightweight interconnection solutions as the industry trends towards miniaturization. |
+| HDR                   | High dynamic range (HDR), also known as wide dynamic range, extended dynamic range, or expanded dynamic range, is a signal with a higher dynamic range than usual. |
+| L298N                 | Motor driver that helps you control the motors.                                                                                           |
+| L298N Motor Driver    | The L298N motor driver is a versatile module used to control both the speed and direction of DC motors.                                    |
+| Li-ion Battery        | Li-ion battery is a type of rechargeable battery that uses the reversible intercalation of Li+ ions into electronically conducting solids to store energy. |
+| LiDAR                 | LiDAR is short for Light Detection and Ranging. In LiDAR, laser light is sent from a source (emitter) and reflected off objects in the scene. |
+| NVMe                  | NVM Express (NVMe) is an open, logical-device interface specification for accessing a computer's non-volatile storage media usually attached via the PCI Express bus. |
+| Pi Camera Module 3    | Compact camera from Raspberry Pi.                                                                                                          |
+| Power Bank            | A power bank or battery bank is a portable device that stores energy in its battery. Power banks are made in various sizes and typically based on lithium-ion batteries. |
+| Publisher/Subscriber  | Publish/subscribe is a messaging pattern where publishers categorize messages into classes that are received by subscribers.               |
+| Python                | Programming Language                                                                                                                       |
+| RAM                   | Random-access memory (RAM) is a form of electronic computer memory that can be read and changed in any order, typically used to store working data and machine code. |
+| Raspberry Pi 5        | Small single-board computer.                                                                                                               |
+| ROS                   | Robot Operating System (ROS or ros) is an open-source robotics middleware suite that helps you build robot applications.                   |
+| ROS Topic             | Buses over which nodes exchange messages.                                                                                                  |
+| Rosbag                | A set of tools for recording and playing back to ROS topics.                                                                               |
+| RPM                   | RPM stands for revolutions per minute and is a measure of how fast the engine is spinning.                                                |
+| RTAB-Map              | ROS framework for 3D and 2D mapping.                                                                                                       |
+| SD Card               | Secure Digital, officially abbreviated as SD, is a proprietary, non-volatile, flash memory card format that the SD Association (SDA) developed for use in portable devices. |
+| SLAM                  | Simultaneous Localization and Mapping. Algorithm for mapping. Build a map and localize your vehicle in that map at the same time.          |
+| SSD                   | A solid-state drive (SSD) is a type of solid-state storage device that uses integrated circuits to store data persistently.                 |
+| The Sentinel          | The sentinel is a Discovery Vehicle. The name of our project, The Sentinel, is an autonomous vehicle with features such as 3D mapping and object detection. |
+| Ubuntu                | Linux-based operating system.                                                                                                              |
+| YDLidar X2            | 360-degree two-dimensional rangefinder sensor.                                                                                            |
+| YOLO                  | You Look Only Once. Open source library that helps you object detection.                                                                  |
+
 
 # 2. Overall Description
 
@@ -433,6 +468,7 @@ Messages are structured pieces of data containing fields, like numbers or text, 
 ## 4.4. Autonomous Mapping
 ![Autonomous Mapping](https://github.com/user-attachments/assets/6fced34d-d828-49f0-9983-de3f74e8b5bb)
 
-
+## 4.5. Object Detection
+![Object Detection Use Case](https://github.com/user-attachments/assets/3d45d9fb-2ba2-4bd7-8ddd-1b18b105e200)
 
 ***
