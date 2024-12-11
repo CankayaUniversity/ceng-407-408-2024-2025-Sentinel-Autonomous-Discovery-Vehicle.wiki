@@ -472,3 +472,12 @@ Messages are structured pieces of data containing fields, like numbers or text, 
 ![Object Detection Use Case](https://github.com/user-attachments/assets/3d45d9fb-2ba2-4bd7-8ddd-1b18b105e200)
 
 ***
+
+# References
+[1] M. Labbe, “rtabmap_ros,” 10 December 2023. [Online]. Available:
+http://wiki.ros.org/rtabmap_ros. [Accessed 1 December 2024]. <br/>
+[2] “YOLO: Real-Time Object Detection,” [Online]. Available: https://pjreddie.com/darknet/yolo/.
+[Accessed 1 December 2024]. <br/>
+[3] “rosbag,” [Online]. Available: https://wiki.ros.org/rosbag. [Accessed 1 December 2024]. <br/>
+[4] A. Anwar, “Create Your First ROS Publisher and Subscriber Nodes,” Medium, 11 February <br/>
+2021. [Online]. Available: https://medium.com/swlh/part-3-create-your-first-ros-publisher-andsubscriber-nodes-2e833dea7598. [Accessed 3 December 2024].
