@@ -28,9 +28,9 @@ This report provides an explanation of how the system's designed and functions, 
 ## 3.3. Class Diagrams
 
 ## 3.4. Activity Diagrams
-![Movement-activity](https://github.com/user-attachments/assets/868b2e43-b309-4b80-b128-1790ab9cf1bd)
 
 ### 3.4.1. Movement
+![Movement-activity](https://github.com/user-attachments/assets/868b2e43-b309-4b80-b128-1790ab9cf1bd)
 
 ### 3.4.2. Data Stream
 
