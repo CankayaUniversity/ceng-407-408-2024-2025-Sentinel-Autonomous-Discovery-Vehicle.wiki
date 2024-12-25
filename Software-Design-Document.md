@@ -30,6 +30,8 @@ This report provides an explanation of how the system's designed and functions, 
 ### 3.2.2. Level 1 DFDs
 #### 3.2.2.1. Movement
 ![Movement-dfd](https://github.com/user-attachments/assets/ba476027-704d-46cc-ad26-65be6520a711)
+#### 3.2.2.2 Data Stream
+![DataStream-dfd](https://github.com/user-attachments/assets/f912442f-f051-45b1-bd4f-4a031d2a1d9c)
 
 #### 3.2.2.5. Object Detection
 ![Blank diagram (6)](https://github.com/user-attachments/assets/0bbfd94e-fab4-40a9-be73-3d115b8b9c9a)
@@ -42,8 +44,9 @@ This report provides an explanation of how the system's designed and functions, 
 ![Movement-activity](https://github.com/user-attachments/assets/868b2e43-b309-4b80-b128-1790ab9cf1bd)
 
 ### 3.4.2. Data Stream
-
+![DataStream-activity](https://github.com/user-attachments/assets/0e6ca1a1-6d25-4421-ba95-916232a681e6)
 ### 3.4.3. Manual Mapping
+
 
 ### 3.4.4. Autonomous Mapping
 
@@ -53,6 +56,7 @@ This report provides an explanation of how the system's designed and functions, 
 
 ### 3.5.1 Movement
 ### 3.5.2 Data Stream
+![DataStream-sequence](https://github.com/user-attachments/assets/6c5bf007-fd51-4b1d-8f11-a317f063767c)
 ### 3.5.3 Manual Mapping
 ### 3.5.4 Autonomous Mapping
 ### 3.5.5 Object Detection
