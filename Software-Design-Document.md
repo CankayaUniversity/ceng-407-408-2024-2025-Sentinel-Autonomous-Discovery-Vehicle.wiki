@@ -19,12 +19,16 @@ This report provides an explanation of how the system's designed and functions, 
 
 ### 3.2.1. Context Diagram
 ### 3.2.2. Level 1 DFDs
-#### 3.2.2.5 Object Detection
+#### 3.2.2.1. Movement
+![Movement-dfd](https://github.com/user-attachments/assets/ba476027-704d-46cc-ad26-65be6520a711)
+
+#### 3.2.2.5. Object Detection
 ![Blank diagram (6)](https://github.com/user-attachments/assets/0bbfd94e-fab4-40a9-be73-3d115b8b9c9a)
 
 ## 3.3. Class Diagrams
 
 ## 3.4. Activity Diagrams
+![Movement-activity](https://github.com/user-attachments/assets/868b2e43-b309-4b80-b128-1790ab9cf1bd)
 
 ### 3.4.1. Movement
 
