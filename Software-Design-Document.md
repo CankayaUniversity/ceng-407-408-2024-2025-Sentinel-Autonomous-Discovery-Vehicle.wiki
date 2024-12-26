@@ -18,7 +18,7 @@ The Sentinel idea stemmed from the development of unmanned vehicle technologies 
 
 <div align="justify">
 This report provides an explanation of how the system's designed and functions, and user interfaces. At the beginning, the Architectural Design is discussed to illustrate how the different parts of the system work together. Then, The Data Flow Diagram section presents how information moves within the system starting from the Context Diagram and progressing to more detailed level 1 DFD illustrations, like information movement, data exchange procedures manual and autonomous mapping and object recognition. Class Diagram shows how the system will be implemented and which inheritions will be used. The Activity Diagrams illustrate workflows for tasks to be followed step by step. Sequence Diagram representations give examples for the order of interactions between various system components; ultimately the document encompasses User Interfaces prototypes that help users to understand how layout works. Also, some interaction examples are given in this section.
-<div/>
+</div>
 
 # System Design
 
@@ -33,6 +33,8 @@ This report provides an explanation of how the system's designed and functions, 
 #### 3.2.2.2 Data Stream
 ![DataStream-dfd](https://github.com/user-attachments/assets/f912442f-f051-45b1-bd4f-4a031d2a1d9c)
 
+#### 3.2.2.4. Autonomous Mapping
+![dfd_diagram](https://github.com/user-attachments/assets/0d66046d-cabc-48a1-8da3-4d2465b05dac)
 #### 3.2.2.5. Object Detection
 ![Blank diagram (6)](https://github.com/user-attachments/assets/0bbfd94e-fab4-40a9-be73-3d115b8b9c9a)
 
@@ -50,6 +52,7 @@ This report provides an explanation of how the system's designed and functions, 
 
 
 ### 3.4.4. Autonomous Mapping
+![activity_diagram](https://github.com/user-attachments/assets/9c248f19-3280-47fd-9c68-d8303c62d19a)
 
 ### 3.4.5. Object Detection
 ![Blank diagram (7)](https://github.com/user-attachments/assets/135ff118-4cd3-49f1-bfb8-7c60a68ec7c2)
@@ -60,5 +63,7 @@ This report provides an explanation of how the system's designed and functions, 
 ![DataStream-sequence](https://github.com/user-attachments/assets/6c5bf007-fd51-4b1d-8f11-a317f063767c)
 ### 3.5.3 Manual Mapping
 ### 3.5.4 Autonomous Mapping
+![sequence_diagram](https://github.com/user-attachments/assets/707b842f-053c-4699-9b60-eb989a2ffaab)
+
 ### 3.5.5 Object Detection
 ![Blank diagram (9)](https://github.com/user-attachments/assets/736d65b1-1a43-4e1a-ab7e-f819aa644612)
