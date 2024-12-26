@@ -23,6 +23,7 @@ This report provides an explanation of how the system's designed and functions, 
 # System Design
 
 ## 3.1. Architectural Design
+![architectural_design](https://github.com/user-attachments/assets/907be775-d75f-4d0f-901a-f9ffc276940e)
 
 ## 3.2. Data Flow Diagrams
 
