@@ -27,7 +27,9 @@ This report provides an explanation of how the system's designed and functions, 
 ## 3.2. Data Flow Diagrams
 
 ### 3.2.1. Context Diagram
+![lvl0](https://github.com/user-attachments/assets/e7d65cf3-996c-4cca-b0e6-9eb1dadd3a6f)
 ### 3.2.2. Level 1 DFDs
+
 #### 3.2.2.1. Movement
 ![Movement-dfd](https://github.com/user-attachments/assets/ba476027-704d-46cc-ad26-65be6520a711)
 #### 3.2.2.2 Data Stream
@@ -62,6 +64,7 @@ This report provides an explanation of how the system's designed and functions, 
 ### 3.5.2 Data Stream
 ![DataStream-sequence](https://github.com/user-attachments/assets/6c5bf007-fd51-4b1d-8f11-a317f063767c)
 ### 3.5.3 Manual Mapping
+
 ### 3.5.4 Autonomous Mapping
 ![sequence_diagram](https://github.com/user-attachments/assets/707b842f-053c-4699-9b60-eb989a2ffaab)
 
