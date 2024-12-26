@@ -36,7 +36,8 @@ This report provides an explanation of how the system's designed and functions, 
 #### 3.2.2.5. Object Detection
 ![Blank diagram (6)](https://github.com/user-attachments/assets/0bbfd94e-fab4-40a9-be73-3d115b8b9c9a)
 
-## 3.3. Class Diagrams
+## 3.3. Class Diagram
+![Class-diagram](https://github.com/user-attachments/assets/b135c78c-ea2b-42bc-80b1-e60676a462b4)
 
 ## 3.4. Activity Diagrams
 
