@@ -1,7 +1,6 @@
 ***
 # Introduction
 
-
 ## 1.1. Purpose of this Document
 <div align="justify">
 The purpose of this document is to provide a detailed presentation of the structure and architecture of the software included in Sentinel. The document aims to be reference material for developers, stakeholders, and team members by making the design decisions and implementation techniques in the operation of the system clearer. The document mainly includes sequence diagrams, activity diagrams, data flow diagrams (DFD), and user interface designs that help users and team members to get a better understanding of the system’s functions, workflows, and interactions. This approach not only aims to facilitate effective project management through clear communication among team members, but also plays an important role in being a guide for future changes or iterations.
@@ -52,8 +51,9 @@ This report provides an explanation of how the system's designed and functions, 
 
 ### 3.4.2. Data Stream
 ![DataStream-activity](https://github.com/user-attachments/assets/0e6ca1a1-6d25-4421-ba95-916232a681e6)
-### 3.4.3. Manual Mapping
 
+### 3.4.3. Manual Mapping
+![act](https://github.com/user-attachments/assets/0f210aaa-9420-4a93-8f9e-ebd1b49acb53)
 
 ### 3.4.4. Autonomous Mapping
 ![activity_diagram](https://github.com/user-attachments/assets/9c248f19-3280-47fd-9c68-d8303c62d19a)
