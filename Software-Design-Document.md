@@ -63,6 +63,8 @@ This report provides an explanation of how the system's designed and functions, 
 ## 3.5 Sequence Diagrams
 
 ### 3.5.1 Movement
+![Movement-seq](https://github.com/user-attachments/assets/c560bdb9-8247-4545-b469-b381dae7c649)
+
 ### 3.5.2 Data Stream
 ![DataStream-sequence](https://github.com/user-attachments/assets/6c5bf007-fd51-4b1d-8f11-a317f063767c)
 ### 3.5.3 Manual Mapping
