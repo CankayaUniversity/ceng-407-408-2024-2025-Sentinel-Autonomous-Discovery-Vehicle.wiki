@@ -66,9 +66,8 @@ This report provides an explanation of how the system's designed and functions, 
 ### 3.5.2 Data Stream
 ![DataStream-sequence](https://github.com/user-attachments/assets/6c5bf007-fd51-4b1d-8f11-a317f063767c)
 ### 3.5.3 Manual Mapping
-
+![seq](https://github.com/user-attachments/assets/870a0a3c-bd44-45f9-b6ca-2629ec23e4e2)
 ### 3.5.4 Autonomous Mapping
 ![sequence_diagram](https://github.com/user-attachments/assets/707b842f-053c-4699-9b60-eb989a2ffaab)
-
 ### 3.5.5 Object Detection
 ![Blank diagram (9)](https://github.com/user-attachments/assets/736d65b1-1a43-4e1a-ab7e-f819aa644612)
