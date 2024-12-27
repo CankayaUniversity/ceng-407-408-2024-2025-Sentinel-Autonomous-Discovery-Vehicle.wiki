@@ -13,6 +13,18 @@ The Sentinel idea stemmed from the development of unmanned vehicle technologies 
 </div>
 
 ## 1.3. Glossary
+| Term                     | Description                                                                                       |
+|--------------------------|---------------------------------------------------------------------------------------------------|
+| Pi Camera Module 3       | Compact camera from Raspberry Pi                                                                 |
+| Raspberry Pi 5           | Small single-board computer                                                                      |
+| ROS Publisher/Subscriber | Publish/subscribe is a messaging pattern where publishers categorize messages into classes that are received by subscribers. |
+| Rosbag                   | A set of tools for recording and playing back to ROS topics.                                     |
+| RTAB-Map                 | ROS framework for 3D and 2D mapping.                                                             |
+| The Sentinel             | The sentinel is a Discovery Vehicle. The name of our project, The Sentinel, is an autonomous vehicle with features such as 3D mapping and object detection. |
+| Ubuntu                   | Linux-based operating system                                                                     |
+| YDLidar X2               | 360-degree two-dimensional rangefinder sensor.                                                   |
+| YOLO                     | You Look Only Once. Open source library that helps you object detection.                         |
+
 
 # Overview of Document
 
