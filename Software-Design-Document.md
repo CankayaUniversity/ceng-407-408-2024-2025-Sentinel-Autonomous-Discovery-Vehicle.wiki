@@ -73,6 +73,7 @@ This report provides an explanation of how the system's designed and functions, 
 
 ### 3.4.5. Object Detection
 ![Blank diagram (7)](https://github.com/user-attachments/assets/135ff118-4cd3-49f1-bfb8-7c60a68ec7c2)
+
 ## 3.5 Sequence Diagrams
 
 ### 3.5.1 Movement
@@ -86,3 +87,21 @@ This report provides an explanation of how the system's designed and functions, 
 ![sequence_diagram](https://github.com/user-attachments/assets/707b842f-053c-4699-9b60-eb989a2ffaab)
 ### 3.5.5 Object Detection
 ![Blank diagram (9)](https://github.com/user-attachments/assets/736d65b1-1a43-4e1a-ab7e-f819aa644612)
+
+## 4. User Interfaces
+
+### 4.1. Home Page 
+
+![Frame 5](https://github.com/user-attachments/assets/aed6e7cc-e082-4943-bb4c-f417663823b8)
+
+### 4.2. Admin Dashboard with 2D Map
+
+![Frame 4](https://github.com/user-attachments/assets/6caab534-ff39-47c5-8fe2-2d4d38d38703)
+
+### 4.3. Admin Dashboard with 3D Map
+
+![Frame 7](https://github.com/user-attachments/assets/bab4629e-abea-413f-82b9-d97fd8dc82b2)
+
+### 4.4. Interactive UI Link
+[Interactive User Interface on Figma](https://www.figma.com/proto/XlJogvLIsypZYikcVeXhkN/Sentinel%3A-Autonomous-Discovery-Vehicle?node-id=678-1957&p=f&t=aVYLa2LtVc4KJ8Kf-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=678%3A1957)
+
