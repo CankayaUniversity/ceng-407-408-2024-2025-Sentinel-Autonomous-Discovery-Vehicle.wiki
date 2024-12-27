@@ -26,13 +26,13 @@ The Sentinel idea stemmed from the development of unmanned vehicle technologies 
 | YOLO                     | You Look Only Once. Open source library that helps you object detection.                         |
 
 
-# Overview of Document
+# 2.  Overview of Document
 
 <div align="justify">
 This report provides an explanation of how the system's designed and functions, and user interfaces. At the beginning, the Architectural Design is discussed to illustrate how the different parts of the system work together. Then, The Data Flow Diagram section presents how information moves within the system starting from the Context Diagram and progressing to more detailed level 1 DFD illustrations, like information movement, data exchange procedures manual and autonomous mapping and object recognition. Class Diagram shows how the system will be implemented and which inheritions will be used. The Activity Diagrams illustrate workflows for tasks to be followed step by step. Sequence Diagram representations give examples for the order of interactions between various system components; ultimately the document encompasses User Interfaces prototypes that help users to understand how layout works. Also, some interaction examples are given in this section.
 </div>
 
-# System Design
+# 3. System Design
 
 ## 3.1. Architectural Design
 ![architectural_design](https://github.com/user-attachments/assets/907be775-d75f-4d0f-901a-f9ffc276940e)
