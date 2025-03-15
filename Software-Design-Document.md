@@ -19,7 +19,7 @@ The Sentinel idea stemmed from the development of unmanned vehicle technologies 
 | Raspberry Pi 5           | Small single-board computer                                                                      |
 | ROS Publisher/Subscriber | Publish/subscribe is a messaging pattern where publishers categorize messages into classes that are received by subscribers. |
 | Rosbag                   | A set of tools for recording and playing back to ROS topics.                                     |
-| RTAB-Map                 | ROS framework for 3D and 2D mapping.                                                             |
+| RTAB-Map                 | ROS framework for 3D mapping.                                                             |
 | The Sentinel             | The sentinel is a Discovery Vehicle. The name of our project, The Sentinel, is an autonomous vehicle with features such as 3D mapping and object detection. |
 | Ubuntu                   | Linux-based operating system                                                                     |
 | YDLidar X2               | 360-degree two-dimensional rangefinder sensor.                                                   |
@@ -54,8 +54,13 @@ This report provides an explanation of how the system's designed and functions, 
 #### 3.2.2.5. Object Detection
 ![Blank diagram (6)](https://github.com/user-attachments/assets/0bbfd94e-fab4-40a9-be73-3d115b8b9c9a)
 
-## 3.3. Class Diagram
-![Class-diagram](https://github.com/user-attachments/assets/b135c78c-ea2b-42bc-80b1-e60676a462b4)
+## 3.3. Class Diagrams
+
+### 3.3.1. Class Diagram for Remote Computer
+![class diagram computer](https://github.com/user-attachments/assets/5a4a4639-cc7c-4c44-b2d7-44e27c52855b)
+
+### 3.3.2. Class Diagram for Vehicle (Raspberry Pi)
+![class diagram vehicle](https://github.com/user-attachments/assets/870d8bb5-8326-498e-a951-eb07e0360554)
 
 ## 3.4. Activity Diagrams
 
