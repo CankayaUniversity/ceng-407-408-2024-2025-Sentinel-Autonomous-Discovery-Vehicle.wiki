@@ -45,9 +45,10 @@ In summary, users can control the movement of the vehicle, view images from the 
 | ROS Topic             | Buses over which nodes exchange messages.                                                                                                  |
 | Rosbag                | A set of tools for recording and playing back to ROS topics.                                                                               |
 | RPM                   | RPM stands for revolutions per minute and is a measure of how fast the engine is spinning.                                                |
-| RTAB-Map              | ROS framework for 3D and 2D mapping.                                                                                                       |
+| RTAB-Map              | ROS framework for 3D mapping.                                                                                                       |
 | SD Card               | Secure Digital, officially abbreviated as SD, is a proprietary, non-volatile, flash memory card format that the SD Association (SDA) developed for use in portable devices. |
-| SLAM                  | Simultaneous Localization and Mapping. Algorithm for mapping. Build a map and localize your vehicle in that map at the same time.          |
+| SLAM                  | Simultaneous Localization and Mapping. Algorithm for mapping. Build a map and localize your vehicle in that map at the same time. |
+Slam_toolbox          | Slam Toolbox is a set of tools and capabilities for 2D SLAM.   
 | SSD                   | A solid-state drive (SSD) is a type of solid-state storage device that uses integrated circuits to store data persistently.                 |
 | The Sentinel          | The sentinel is a Discovery Vehicle. The name of our project, The Sentinel, is an autonomous vehicle with features such as 3D mapping and object detection. |
 | Ubuntu                | Linux-based operating system.                                                                                                              |
@@ -68,7 +69,7 @@ In summary, users can control the movement of the vehicle, view images from the 
 
 ## 2.2 Product Perspective
 
-<div align="justify"> The Sentinel includes different hardware and software systems. The Sentinel Project aimed to produce a vehicle prototype with the specified features. So we used hardware tools for the prototype. On the software part Sentinel includes different computer science concepts: mapping algorithms (SLAM), path planning algorithms, object detection algorithms and also communication protocols. These algorithms will be implemented by different programming languages: C++, Python. Additionally we use ROS2 and its frameworks like RTAB-Mapfor implementing these features. On the hardware part since our project is a vehicle, we used 4 wheels and 4 motors. The 2 motors on the right and the 2 motors on the left are connected in series with each other. Motors are powered by 8 x AA batteries with the voltage of 12V.  The L298N motor driver is used to controlling motors for forward, backward left and right movement. The brain for the vehicle is Raspberry Pi 5. Raspberry Pi 5 is responsible for gathering visual data from Pi Camera Module 3 and distance data from YDLidar X2 which both are mounted on Raspberry Pi. When this data gathering Raspberry Pi real time streams both visual and distance data to a remote computer from ROS2 publisher/subscriber protocol. Remote computers are responsible for computations like mapping, object detection and path planning. For autonomous driving, a remote computer sends movement commands from the output of computations  to Raspberry Pi and at Raspberry Pi this command is executed according to the input received.  The detailed explanation of the hardware interface will be given at 3.1.2. Hardware Interfaces section and software interface will be given at 3.1.1.
+<div align="justify"> The Sentinel includes different hardware and software systems. The Sentinel Project aimed to produce a vehicle prototype with the specified features. So we used hardware tools for the prototype. On the software part Sentinel includes different computer science concepts: mapping algorithms (SLAM), path planning algorithms, object detection algorithms and also communication protocols. These algorithms will be implemented by different programming languages: C++, Python. Additionally we use ROS2 and its frameworks like RTAB-Mapfor implementing these features. On the hardware part since our project is a vehicle, we used 4 wheels and 4 motors. The 2 motors on the right and the 2 motors on the left are connected in series with each other.  Motors are powered by Li-On Batteries with the voltage of 12V. The L298N motor driver is used to controlling motors for forward, backward left and right movement. The brain for the vehicle is Raspberry Pi 5. Raspberry Pi 5 is responsible for gathering visual data from Pi Camera Module 3 and distance data from YDLidar X2 which both are mounted on Raspberry Pi. When this data gathering Raspberry Pi real time streams both visual and distance data to a remote computer from ROS2 publisher/subscriber protocol. Remote computers are responsible for computations like mapping, object detection and path planning. For autonomous driving, a remote computer sends movement commands from the output of computations  to Raspberry Pi and at Raspberry Pi this command is executed according to the input received.  The detailed explanation of the hardware interface will be given at 3.1.2. Hardware Interfaces section and software interface will be given at 3.1.1.
 
 &nbsp;
 
@@ -102,7 +103,8 @@ In the below table, we stated what are the features of our vehicle, summarized e
 
 &nbsp;
 
-**2D Mapping:** <div align="justify"> The system can create a real-time 2D grid map of an unknown environment using distance and angle data from a LiDAR sensor. It employs the RTAB-Map framework, integrated within ROS2, to generate the 2D grid. RTAB-Map constructs the grid by considering the vehicle’s starting point and the incoming distance measurements. Additionally, it detects loop closures (instances where the vehicle revisits a previously mapped location) and resolves them to prevent mapping errors or confusion.
+**2D Mapping:** <div align="justify">The system can create a real-time 2D grid map of an unknown environment 
+using distance and angle data from a LiDAR sensor. It is generated with the slam_toolbox package which is integrated within ROS2 and RViz, to generate the 2D grid. slam_toolbox incorporates information from laser scanners in the form of a LaserScan message and TF transforms from odom->base link, and creates a map 2D map of a space. 
 
 &nbsp;
 
@@ -119,7 +121,8 @@ In the below table, we stated what are the features of our vehicle, summarized e
 ### **3.1.1. User Interface**
 
 
-<div align="justify">	The Sentinel application is used for the web. The Sentinel's user interface should be clear and understandable in English. In this context, as the Discovery Vehicle advances within the area it is exploring in The Sentinel User Interface, the images obtained from the camera and the 2D and 3D maps created with various algorithms will lively be presented to the user. With its simple, sustainable, easy-to-use interface, Sentinel will be able to offer various functions to the user. It offers many features to the users such as being able to go to the marked point on the map, being able to go to the location of the object by visualizing the objects detected with the camera on the map, and being able to view past mappings on user history. Users can create his/her account to access The Sentinel’s features easily. In the interface section, users can prevent the camera image from appearing with the live stream feature, and can only enable the map display feature. They can also experience the mapping features of the Sentinel Discovery Vehicle by choosing between manual mapping and autonomous mapping options. In addition to the live camera image during mapping, distance and proximity data from Lidar are also presented to users in the web interface. It can also be observed how close the discovery vehicle gets to an object. 
+<div align="justify">	The Sentinel application is used for the web. The Sentinel's user interface should be clear and understandable in English. In this context, as the Discovery Vehicle advances within the area it is exploring in The Sentinel User Interface, the images obtained from the camera and the 2D and 3D maps created with various algorithms will be presented to the user. With its simple, sustainable, easy-to-use 
+interface, Sentinel will be able to offer various functions to the user. It offers many features to the users such as visualize the vehicle model on the Admin Dashboard panel, and according to the moving the car the model also will move that vehicle direction. The interface section is constructed 4 separated boxes which is included Live Camera, Laser Scan, 2D and 3D Map, 3D Vehicle Model, and Joystick or Keyboard options to move manually and their animations. Users can also experience the mapping features of the Sentinel Discovery Vehicle by choosing between manual mapping and autonomous mapping options. In addition to the live camera image during mapping, distance and proximity data from Lidar are also presented to users in the web interface. It can also be observed how close the discovery vehicle gets to an object.   
 </div>
 
 ### **3.1.2. Hardware Interface**
@@ -368,10 +371,10 @@ Messages are structured pieces of data containing fields, like numbers or text, 
 | Description                                | Remote Computer System process the data for Object Detection using YOLO library.                                       |
 | Inputs                                     | Camera data                                                                                                           |
 | Source                                     | Remote Computer System                                                                                                                       |
-| Precondition                               | Connection between the Remote Computer System and Sentinel must be stable. Also, 3D Map must be created.                                                              |
-| Postcondition                              | Remote Computer System completed the Object detection on 3D Map objects                                                                                              |
-| Scenario                                   | 1. The server processes the camera data for object detection using YOLO.<br>2. The Remote Computer System detects the object on the 3D Map.                                                          |
-| Exceptional Situations &<br> Alternative Flows | The connection between the Remote Computer System and Sentinel might be lost, and If a 3D Map cannot created, Object detection will not happen.|
+| Precondition                               | Connection between the Remote Computer System and Sentinel must be stable.                                                               |
+| Postcondition                              | Remote Computer System completed the Object detection.                                                                                              |
+| Scenario                                   | 1. The server processes the camera data for object detection using YOLO.<br>2. The Remote Computer System detects the objects.                                                          |
+| Exceptional Situations &<br> Alternative Flows | The connection between the Remote Computer System and Sentinel might be lost. |
 
 | Use Case Numbers                           | SRS/4.5                                                                                                                            |
 |--------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|
@@ -406,8 +409,9 @@ Messages are structured pieces of data containing fields, like numbers or text, 
 | Source                                     | User at the Remote Computer System                                                                                                                       |
 | Precondition                               | The user should connect to the server to see the mode options.|
 | Postcondition                              | Users can see the 3D mapping with object detection.                                                                                              |
-| Scenario                                   | 1. The user start the using system at the remote computer.<br>2. Users choose the 3D Mapping with object detection mode.<br>3. Users can see the 3D Mapping with detection objects.                                                          |
-| Exceptional Situations &<br> Alternative Flows | The server might not have completed integration between 3D Mapping and detection objects. Therefore user cannot see the results.|
+| Scenario                                   | 1. The user start the using system at the remote computer.<br>2. Users choose the object detection mode.<br>3. Users can see the detection objects.                                                          |
+| Exceptional Situations &<br> Alternative Flows | The object detection algorithms cannot understand the objects from 
+images properly. Therefore, user cannot see the results.|
 
 ## **3.3. Non-Functional Requirements**
 
@@ -468,8 +472,9 @@ Messages are structured pieces of data containing fields, like numbers or text, 
 ## 4.4. Autonomous Mapping
 ![Autonomous Mapping](https://github.com/user-attachments/assets/6fced34d-d828-49f0-9983-de3f74e8b5bb)
 
+
 ## 4.5. Object Detection
-![Object Detection Use Case](https://github.com/user-attachments/assets/3d45d9fb-2ba2-4bd7-8ddd-1b18b105e200)
+![obj-det-use-case](https://github.com/user-attachments/assets/23795239-7d03-455a-8bd8-0a337076e57c)
 
 ***
 
