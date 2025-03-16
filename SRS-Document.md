@@ -410,8 +410,7 @@ Messages are structured pieces of data containing fields, like numbers or text, 
 | Precondition                               | The user should connect to the server to see the mode options.|
 | Postcondition                              | Users can see the 3D mapping with object detection.                                                                                              |
 | Scenario                                   | 1. The user start the using system at the remote computer.<br>2. Users choose the object detection mode.<br>3. Users can see the detection objects.                                                          |
-| Exceptional Situations &<br> Alternative Flows | The object detection algorithms cannot understand the objects from 
-images properly. Therefore, user cannot see the results.|
+| Exceptional Situations &<br> Alternative Flows | The object detection algorithms cannot understand the objects from images properly. Therefore, user cannot see the results.|
 
 ## **3.3. Non-Functional Requirements**
 
