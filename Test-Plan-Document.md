@@ -6,7 +6,22 @@
 ### 2.1. Web UI
 ### 2.2. Hardware
 ### 2.3. Manual Movement
+<div align="justify"> Manual Movement processes while The Sentinel is controlled by a user from a joystick or keyboard in a simulation or real life. </div>   
+&nbsp;
+
+|  TC_ID |                        Requirements                       | Priority |                                                                     Scenario                                                                    |
+|:------:|:---------------------------------------------------------:|:--------:|:-----------------------------------------------------------------------------------------------------------------------------------------------:|
+| MMV.01 | Joystick (or Keyboard), Hardware Components               | High     | The Manual Movement will be processed while Sentinel is moving with controlled by the user, using the joystick (or keyboard) in real life.      |
+| MMV.02 | Joystick (or Keyboard), Car Model, ROS Visualization Apps | Medium   | The Manual Movement will be processed while Sentinel is moving with controlled by the user, using the joystick (or keyboard) in the simulation. |
+
 ### 2.4. Autonomous Movement
+<div align="justify"> Autonomous Movement processes while The Sentinel is controlled by exploration and decision-making algorithms, in a simulation or in real life.</div>   
+&nbsp;
+
+|  TC_ID |                           Requirements                          | Priority |                                                                                                 Scenario                                                                                                |
+|:------:|:---------------------------------------------------------------:|:--------:|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
+| AMV.01 | Lidar, Hardware Components, Exploring Algorithms                | Medium   | The Autonomous Movement will be processed while Sentinel is moving without being controlled by the user, using the exploration of the objects, and deciding the path around the real-life environment.  |
+| AMV.02 | Lidar, Exploring Algorithms,  Car Model, ROS Visualization Apps | Medium   | The Autonomous Movement will be processed while Sentinel is moving without being controlled by the user, using the exploration of the objects, and deciding the path around the simulation environment. |
 ### 2.5. Manual Mapping
 <div align="justify">2D and 3D mapping process while the user drives the Sentinel manually from the joystick.</div>
 
@@ -60,7 +75,49 @@
 ### 3.1. Web UI
 ### 3.2. Hardware
 ### 3.3. Manual Movement
+|         TC_ID         |                                                                                               MMV.01                                                                                               |
+|:---------------------:|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
+| Purpose               | The Sentinel is manually moved in real life.                                                                                                                                                       |
+| Requirements          | Joystick (or Keyboard), Hardware Components.                                                                                                                                                       |
+| Priority              | High                                                                                                                                                                                               |
+| Estimated Time Needed | 5-10 seconds                                                                                                                                                                                       |
+| Dependency            | The Hardware Components should be fully working.                                                                                                                                                   |
+| Setup                 | Activate the motors using the motor driver and supply energy from battery, connect the Raspberry Pi, and connect a joystick or keyboard.                                                           |
+| Procedure             | 1. Activate Motors.  2. Connect the Raspberry Pi.  3. Run the movement code.  4. Control the joystick or keyboard from the Remote Computer.  5. Move around real life and explore the environment. |
+| Cleanup               | Close the Sentinel.                                                                                                                                                                                |
+
+|         TC_ID         |                                                                                                     MMV.02                                                                                                     |
+|:---------------------:|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
+| Purpose               | The Sentinel is manually moved in simulation.                                                                                                                                                                  |
+| Requirements          | Joystick (or Keyboard), Car Model, ROS Visualization Apps                                                                                                                                                      |
+| Priority              | Medium                                                                                                                                                                                                         |
+| Estimated Time Needed | 15-20 seconds                                                                                                                                                                                                  |
+| Dependency            | Car Model with the real car features.                                                                                                                                                                          |
+| Setup                 | Enable the Car model, and connect the joystick or keyboard. Activate visulization app.                                                                                                                         |
+| Procedure             | 1. Open the ROS Visualization App. (RViz, Gazebo)  2. Add the Car Model.  3. Connect the joystick or keyboard to the computer.  4. Run the Movement code for simulation.  5. Move around the simulation world. |
+| Cleanup               | Close the simulation.                                                                                                                                                                                          |
 ### 3.4. Autonomous Movement
+|         TC_ID         |                                                                                                       AMV.01                                                                                                       |
+|:---------------------:|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
+| Purpose               | The Sentinel is autonomously moved in real life.                                                                                                                                                                   |
+| Requirements          | Lidar, Hardware Components, Exploring Algorithms                                                                                                                                                                   |
+| Priority              | Medium                                                                                                                                                                                                             |
+| Estimated Time Needed | 1-2 minutes.                                                                                                                                                                                                       |
+| Dependency            | The Hardware Components and Exploring and Deciding algorithms should be fully working.                                                                                                                             |
+| Setup                 | Activate the motors using the motor driver and supply energy from battery, connect the Raspberry Pi, and run the exploring and deciding path algorithms.                                                           |
+| Procedure             | 1. Activate Motors.  2. Connect the Raspberry Pi.  3. Run the autonomous movement codes.  4. Wait the explore the area, and decide the path to move.   5. After exploring the whole room area, stop the movement.  |
+| Cleanup               | Close the Sentinel.                                                                                                                                                                                                |
+
+|         TC_ID         |                                                                                        AMV.02                                                                                        |
+|:---------------------:|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
+| Purpose               | The Sentinel is autonomously moved in simulation.                                                                                                                                    |
+| Requirements          | Lidar, Exploring Algorithms,  Car Model, ROS Visualization Apps.                                                                                                                     |
+| Priority              | Medium                                                                                                                                                                               |
+| Estimated Time Needed | 1-2 minutes.                                                                                                                                                                         |
+| Dependency            | The Car Model should be added to the ROS Visualization App, and the Exploring and Deciding algorithms should be fully working.                                                       |
+| Setup                 | Enable the Car Model in the ROS Visualization App, and run the exploration and decision path algorithms.                                                                             |
+| Procedure             | 1. Open the ROS Visualization App. (Gazebo)  2. Add the Car Model.  3. Run the autonomous movement codes.  4. Exploring the simulation world.   5. Move around the simulation world. |
+| Cleanup               | Close the simulation.                                                                                                                                                                |
 ### 3.5. Manual Mapping
 |         TC_ID         |                                                       MM.2D.01                                                       |
 |:---------------------:|:--------------------------------------------------------------------------------------------------------------------:|
@@ -304,3 +361,12 @@
 <div align="justify">The simulation must mimic real world scenarios such as friction, objects, lidar data and camera view. Simulation and real world movement must be identical to each other. (For example if Sentinel turns with 45 degrees angle, the simulated car must also be turned with 45 degrees angle. </div>
 
 ## 6. Exit Criteria
+
+
+<div align="justify">The testing of the Sentinel is considered successful under the following conditions:
+</div>
+&nbsp;
+
+* 100% of the test cases are executed.
+* 90% of the test cases passed.
+* All High and Medium Priority test cases passed.  
