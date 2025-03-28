@@ -2,8 +2,40 @@
 
 ## 1. Introduction
 
+### 1.1. Overview
+
+Sentinel: Autonomous Discovery Vehicle is an autonomous discovery vehicle that maps its environment in 2D and 3D using SLAM algorithms. Use cases and software design are detailed in the Software Requirements Specification (SRS) and Software Design Description (SDD) documents. This test plan outlines procedures for evaluating the vehicle's performance against these specified specifications in an unknown environment. It defines the test methodology, success and exit criteria, and expected results to ensure the system meets intended functionality and reliability standards.
+
+### 1.2. Scope
+
+This document will provide a detailed explanation of the test cases. Additionally, we will outline the features that are not to be tested, as well as our success, failure, and exit criteria. Finally, we will present the test results to assess the overall performance of the system.
+
+### 1.3. Terminology
+
+| Acronym | Definition |
+| --- | --- |
+| SRS | Software Requirements Specification |
+| SDD | Software Design Description |
+| UI | User Interface |
+| 2D | Two-dimensional |
+| 3D | Three-dimensional |
+| ROS | Robot Operating System |
+| YOLO | You Look Only Once(Object Detection Framework) |
+| LIDAR (Light detection and Ranging) Sensor | A sensor for determining ranges by targeting an object or a surface with a laser and measuring the time for the reflected light to return to the receiver. |
+| MUI | Material UI |
+
 ## 2. Features To Be Tested
 ### 2.1. Web UI
+| TC_ID | Requirements | Priority | Scenario |
+| --- | --- | --- | --- |
+| WUI.01 | Node.js, NPM, Wi-Fi connection, Joystick | Low | The user can control the Sentinel with a joystick and see its movements simultaneously in the web browser. |
+| WUI.02 | Node.js, Wi-Fi connection, Keyboard | Low | The user can control the Sentinel with a keyboard and see the pressed keys simultaneously in the web browser. |
+| WUI.03 | Node.js, NPM, Wi-Fi connection | Low | The user can view the real-time video captured by the camera on the web UI, pause it, and switch to full-screen mode. |
+| WUI.04 | Node.js, NPM, Wi-Fi connection | Low | The user can see the real-time generation of the 2D map on the web UI, switch to full-screen mode, and download the generated map. |
+| WUI.05 | Node.js, NPM, Wi-Fi connection | Low | The user can view the vehicle's movement direction through the 3D vehicle model in the web browser. |
+| WUI.06 | Node.js, NPM, Wi-Fi connection | Low | The user can see the 3D Map after it is completed. |
+| WUI.07 | Node.js, NPM, Wi-Fi connection | Low | The user can display the system logs by clicking the hamburger menu button located at the top left of the screen. |
+
 ### 2.2. Hardware
 
 | TC_ID | Requirements | Priority | Scenario |
@@ -90,6 +122,84 @@
 
 ## 3. Detailed Test Cases
 ### 3.1. Web UI
+
+| TC_ID | WUI.01 |
+| --- | --- |
+| Purpose | Viewing real-time joystick controls on the web dashboard. |
+| Requirements | Node.js, NPM, Wi-Fi connection, Joystick |
+| Priority | Low |
+| Estimated Time Needed | 1 hour |
+| Dependency | Movement data from the ROS topic |
+| Setup | Run the React Application, have Wi-Fi Connection, Connect to Rosbridge server |
+| Procedure | Open the web dashboardUse the Joystick to publish data on movement topicObserve whether the joystick on the web moves exactly the same as the physical one. |
+| Cleanup | Close the web dashboard |
+
+| TC_ID | WUI.02 |
+| --- | --- |
+| Purpose | Viewing real-time keyboard controls on the web dashboard. |
+| Requirements | Node.js, NPM, Wi-Fi connection, Keyboard |
+| Priority | Low |
+| Estimated Time Needed | 1 hour |
+| Dependency | Movement data from the ROS topic |
+| Setup | Run the React Application, have Wi-Fi Connection, Connect to Rosbridge server |
+| Procedure | Open the web dashboardUse the keyboard to publish data on movement topicObserve whether the keyboard on the web moves exactly the same as the physical one. |
+| Cleanup | Close the web dashboard |
+
+| TC_ID | WUI.03 |
+| --- | --- |
+| Purpose | Viewing the real-time video footage on the web dashboard |
+| Requirements | Node.js, NPM, Wi-Fi connection |
+| Priority | Low |
+| Estimated Time Needed | 1 hour |
+| Dependency | Camera data from the ROS topic, a stable internet connection |
+| Setup | Run the React Application, have Wi-Fi Connection, Connect to Rosbridge server |
+| Procedure | Open the web dashboardPublish the camera data to camera topic from SentinelClick on the play button of the camera container on web dashboardObserve whether the camera data arrives in real-time.Click on the expand button to see the camera in full-screen.Pause the camera |
+| Cleanup | Close the web dashboard |
+
+| TC_ID | WUI.04 |
+| --- | --- |
+| Purpose | Viewing the generated 2D Map on the web dashboard |
+| Requirements | Node.js, NPM, Wi-Fi connection |
+| Priority | Low |
+| Estimated Time Needed | 2 hour |
+| Dependency | Map data from the ROS topic |
+| Setup | Run the React Application, have Wi-Fi Connection, Connect to Rosbridge server |
+| Procedure | Open the web dashboardPublish the map data to map topic from remote computer systemClick on the play button of the 2D Map container on web dashboardObserve whether the 2D Map data arrives in real-time.Click on the expand button to see the 2D Map in full-screen.Pause the 2D MapDownload the generated 2D Map |
+| Cleanup | Close the web dashboard |
+
+| TC_ID | WUI.05 |
+| --- | --- |
+| Purpose | Viewing the Sentinel’s movement direction on the web dashboard in real-time |
+| Requirements | Node.js, NPM, Wi-Fi connection |
+| Priority | Low |
+| Estimated Time Needed | 2 hours |
+| Dependency | Movement data from the ROS topic, (Keyboard, Joystick, and autonomous Movement) |
+| Setup | Run the React Application, have Wi-Fi Connection, Connect to Rosbridge server |
+| Procedure | Open the web dashboardPublish the movement data to map topic from remote computer systemObserve whether the 3D Model moves at the same direction as the Joystick or Keyboard movement. |
+| Cleanup | Close the web dashboard |
+
+| TC_ID | WUI.06 |
+| --- | --- |
+| Purpose | Viewing the 3D Map after the mapping is completed |
+| Requirements | Node.js, NPM, Strong Wi-Fi connection |
+| Priority | Low |
+| Estimated Time Needed | 2 hours |
+| Dependency | Generated 3D Map from Rtabmap. |
+| Setup | Run the React Application, have Wi-Fi Connection, Connect to Rosbridge server |
+| Procedure | Open the web dashboardClick on the generate 3D Map button in the 3D Map container sectionObserve whether the 3D Map is generated |
+| Cleanup | Close the web dashboard |
+
+| TC_ID | WUI.07 |
+| --- | --- |
+| Purpose | Viewing the active system logs |
+| Requirements | Node.js, NPM, Wi-Fi connection |
+| Priority | Low |
+| Estimated Time Needed | 1 hour |
+| Dependency | No dependencies |
+| Setup | Run the React Application, have Wi-Fi Connection, Connect to Rosbridge server |
+| Procedure | Open the web dashboardClick on the generate hamburger menu button located at the top left of the screen.Do an operation (Start Camera, Move the vehicle, Download 2D Map) or see whether an object is detected and printed in the logs |
+| Cleanup | Close the web dashboard |
+
 ### 3.2. Hardware
 
 | TC_ID | H.01 |
