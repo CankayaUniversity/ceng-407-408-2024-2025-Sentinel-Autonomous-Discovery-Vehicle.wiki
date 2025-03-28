@@ -3,11 +3,11 @@
 ## 1. Introduction
 
 ## 2. Features To Be Tested
-### 2.1 Web UI
-### 2.2 Hardware
-### 2.3 Autonomous Driving
-### 2.4 Manual Driving
-### 2.5 Manual Mapping
+### 2.1. Web UI
+### 2.2. Hardware
+### 2.3. Manual Movement
+### 2.4. Autonomous Movement
+### 2.5. Manual Mapping
 <div align="justify">2D and 3D mapping process while the user drives the Sentinel manually from the joystick.</div>
 
 |   TC_ID  |   Requirements  | Priority |                                           Scenario                                           |
@@ -23,7 +23,7 @@
 | MM.3D.01 | Joystick, Lidar, Camera | Medium   | Sentinel will move around with user control with different objects in simulation.    |
 | MM.3D.02 | Joystick, Lidar, Camera | High     | Sentinel will move around with user control with different objects in the real room. |
 
-### 2.6 Autonomous Mapping
+### 2.6. Autonomous Mapping
 
 <div align="justify">2D and 3D mapping process while the user drives the Sentinel manually from the joystick.</div>
 
@@ -32,20 +32,36 @@
 | AM.2D.01 | Joystick, Lidar, Autonomous Movement | High     | Sentinel will move using an autonomous movement algorithm in a simulation. |
 | AM.2D.02 | Joystick, Lidar, Autonomous Movement | High     | Sentinel will move using an autonomous movement algorithm in a real room.  |
 
+
 |   TC_ID  |                 Requirements                 | Priority |                                  Scenario                                  |
 |:--------:|:--------------------------------------------:|:--------:|:--------------------------------------------------------------------------:|
 | AM.3D.01 | Joystick, Lidar, Camera, Autonomous Movement | High     | Sentinel will move using an autonomous movement algorithm in a simulation. |
 | AM.3D.02 | Joystick, Lidar, Camera, Autonomous Movement | High     | Sentinel will move using an autonomous movement algorithm in a real room.  |
 
-### 2.7 Object Detection
-### 2.8 Simulation
+### 2.7. Object Detection
+
+<div align="justify">Object Detection processes with using real-time camera data.</div>
+<br>
+
+|   TC_ID  |             Requirements             | Priority |                                  Scenario                                  |
+|:--------:|:------------------------------------:|:--------:|:--------------------------------------------------------------------------:|
+| OD.01 | Camera, Movement, YOLO model | Medium     | Object detection algorithms will be actively performed to identify and detect objects in the simulation world. |
+| OD.02 | Camera, Movement, YOLO model | Medium     | Object detection algorithms will be actively performed to identify and detect objects in the real world. |
+| OD.03 | Camera, Movement, YOLO model | Medium     | The system will identify and distinguish multiple objects in an environment, each with unique characteristics like shape, size, or color, and track them as they interact. |
+| OD.04 | Camera, Movement, YOLO model | Medium     | The system will detect objects at varying distances, adjusting its focus to accurately identify them. |
+| OD.05 | Camera, Movement, YOLO model | Medium     | Evaluate the accuracy of detected objects. |
+| OD.06 | Camera, Movement, YOLO model | Medium     | Object detection algorithm meets real-time performance requirements during movement |
+
+
+
+### 2.8. Simulation
 
 ## 3. Detailed Test Cases
-### 3.1 Web UI
-### 3.2 Hardware
-### 3.3 Autonomous Driving
-### 3.4 Manual Driving
-### 3.5 Manual Mapping
+### 3.1. Web UI
+### 3.2. Hardware
+### 3.3. Manual Movement
+### 3.4. Autonomous Movement
+### 3.5. Manual Mapping
 |         TC_ID         |                                                       MM.2D.01                                                       |
 |:---------------------:|:--------------------------------------------------------------------------------------------------------------------:|
 | Purpose               | 2D mapping a single line                                                                                             |
@@ -123,7 +139,7 @@
 | Procedure             | Connect raspberry pi to power<br>Open motors’ switch<br>Run the movement code from Sentinel<br>Run the movement code from Server <br>Launch Rtabmap<br>Move Sentinel to explore the room<br>Put images and lidar data together<br>Create 3D map using Rtabmap<br>Check if the generated map is matches the simulated world |
 | Cleanup               | Close the Sentinel and code blocks                                                                                                                                                                                                                                                                                         |
 
-### 3.6 Autonomous Mapping
+### 3.6. Autonomous Mapping
 
 |         TC_ID         |                                                                                                                                     AM.2D.01                                                                                                                                    |
 |:---------------------:|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
@@ -168,37 +184,122 @@
 | Setup                 | Active Lidar sensor, activate camera , connect joystick, activate motors                                                                                                                                                                                                                                    |
 | Procedure             | Connect raspberry pi to power<br>Open motors’ switch<br>Run the autonomous movement code from Sentinel<br>Run the autonomous movement code from Server <br>Run Rviz2, Rtabmap<br>Wait for the Sentinel to move around and recognize objects<br>Check if the generated 3D map is matches the simulated world |
 | Cleanup               | Close the Sentinel and other code blocks                                                                                                                                                                                                                                                                    |
-### 3.7 Object Detection
+### 3.7. Object Detection
+
+|         TC_ID         |                                                                                                                                                   OD.01                                                                                                                                                  |
+|:---------------------:|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
+| Purpose               | Detect the objects in the simulation world.                                                                                                                                                                                                                                                                   |
+| Requirements          | Camera, Movement, YOLO model.                                                                                                                                                                                                                                                                                      |
+| Priority              | Medium                                                                                                                                                                                                                                                                                                        |
+| Estimated Time Needed | 3 minutes                                                                                                                                                                                                                                                                                                   |
+| Dependency            | Camera data                                                                                                                                                                                                                                                                       |
+| Setup                 | Active camera, download object detection model.                                                                                                                                                                                                                                  |
+| Procedure             | 1. Open simulation world<br>2. Listen camera and start object detection model. <br>3. Place the objects into the desired location in the simulation world<br>4. Turn Sentinel’s camera to the object.<br>5. Wait model to detect objects.<br>6. Check the detected object. |
+| Cleanup               | Close the Sentinel and other code blocks                                                                                                                                                                                                                                                                    |
+
+|         TC_ID         |                                                                                                                                                   OD.02                                                                                                                                                  |
+|:---------------------:|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
+| Purpose               | Detect the objects in the real world.                                                                                                                                                                                                                                                                   |
+| Requirements          | Camera, Movement, YOLO model.                                                                                                                                                                                                                                                                                      |
+| Priority              | Medium                                                                                                                                                                                                                                                                                                        |
+| Estimated Time Needed | 15 minutes                                                                                                                                                                                                                                                                                                   |
+| Dependency            | Camera data                                                                                                                                                                                                                                                                       |
+| Setup                 | Active camera, download object detection model.                                                                                                                                                                                                                                  |
+| Procedure             | 1. Connect Raspberry Pi to power.<br>2. Open motors’ switch.<br>3. Run the movement and camera code from Sentinel<br>4. Run the movement code from Server <br>5. Listen camera and start object detection model<br>6. Turn Sentinel’s camera to the object<br>7. Wait model to detect objects.<br>8. Check the detected object.|
+| Cleanup               | Close the Sentinel and other code blocks                                                                                                                                                                                                                                                                  |
+
+|         TC_ID         |                                                                                                                                                   OD.03                                                                                                                                                  |
+|:---------------------:|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
+| Purpose               | Distinguish multiple object from each other.                                                                                                                                                                                                                                                                   |
+| Requirements          | Camera, Movement, YOLO model.                                                                                                                                                                                                                                                                                      |
+| Priority              | Medium                                                                                                                                                                                                                                                                                                        |
+| Estimated Time Needed | 15 minutes                                                                                                                                                                                                                                                                                                   |
+| Dependency            | Camera data                                                                                                                                                                                                                                                                       |
+| Setup                 | Active camera, download object detection model.                                                                                                                                                                                                                                  |
+| Procedure             | 1. Open Simulation or Start Sentinel.<br>2. Listen camera and start object detection model.<br>3. Place the different objects in the desired locations with close distances.<br>4. Turn Sentinel’s camera to the objects.<br>5. Wait model to detect objects.<br>6. Check each object detected properly. |
+| Cleanup               | Close the Sentinel and other code blocks                                                                                                                                                                                                                                                                  |
+
+|         TC_ID         |                                                                                                                                                   OD.04                                                                                                                                                  |
+|:---------------------:|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
+| Purpose               | Detect objects from different distances.                                                                                                                                                                                                                                                                   |
+| Requirements          | Camera, Movement, YOLO model.                                                                                                                                                                                                                                                                                      |
+| Priority              | Medium                                                                                                                                                                                                                                                                                                        |
+| Estimated Time Needed | 8 minutes                                                                                                                                                                                                                                                                                                   |
+| Dependency            | Camera data                                                                                                                                                                                                                                                                       |
+| Setup                 | Active camera, download object detection model.                                                                                                                                                                                                                                  |
+| Procedure             | 1. Open Simulation or Start Sentinel.<br>2. Listen camera and start object detection model.<br>3. Place objects at multiple known ranges like close, mid-range or far.<br>4. Turn Sentinel’s camera to the objects.<br>5. Wait model to detect objects.<br>6. Check each object detected properly. |
+| Cleanup               | Close the Sentinel and other code blocks                                                                                                                                                                                                                                                                  |
+
+|         TC_ID         |                                                                                                                                                   OD.05                                                                                                                                                  |
+|:---------------------:|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
+| Purpose               | Evaluate the reliability of detection by evaluating the rate of false positives and negatives.                                                                                                                                                                                                                                                                   |
+| Requirements          | Camera, Movement, YOLO model.                                                                                                                                                                                                                                                                                      |
+| Priority              | Medium                                                                                                                                                                                                                                                                                                        |
+| Estimated Time Needed | 20 minutes                                                                                                                                                                                                                                                                                                   |
+| Dependency            | Camera data                                                                                                                                                                                                                                                                       |
+| Setup                 | Active camera, download object detection model.                                                                                                                                                                                                                                  |
+| Procedure             | 1. Open Simulation or Start Sentinel.<br>2. Listen camera and start object detection model.<br>3. Place objects in a patterned background or with reflections.<br>4. Turn Sentinel’s camera to the objects.<br>5. Wait model to detect objects.<br>6. Log instances of false detection and missed detections.<br>7. Evaluate the model performance. |
+| Cleanup               | Close the Sentinel and other code blocks                                                                                                                                                                                                                                                                  |
+
+|         TC_ID         |                                                                                                                                                   OD.06                                                                                                                                                  |
+|:---------------------:|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
+| Purpose               | Ensure the detection algorithm meets real-time performance requirements during both manual and autonomous operation.                                                                                                                                                                                                                                                          |
+| Requirements          | Camera, Movement, YOLO model.                                                                                                                                                                                                                                                                                      |
+| Priority              | Medium                                                                                                                                                                                                                                                                                                        |
+| Estimated Time Needed | 1 hour                                                                                                                                                                                                                                                                                                |
+| Dependency            | Camera data                                                                                                                                                                                                                                                                       |
+| Setup                 | Active camera, download object detection model.                                                                                                                                                                                                                                  |
+| Procedure             | 1. Open Simulation or Start Sentinel.<br>2. Listen camera and start object detection model.<br>3. Place the different objects in the desired and distinct locations.<br>4. Move Sentinel around the environment.<br>5. Monitor the latency between object appearance and detection reporting. |
+| Cleanup               | Close the Sentinel and other code blocks                                                                                                                                                                                                                                                                  |
+
+
+
 ### 3.8 Simulation
+
 
 ## 4. Features To Be Not Tested
 
+### 4.1. Windows Operating System Compatibility
+<div align="justify">Since all the developments and validations are performed on Ubuntu systems, testing on Windows environment are excluded. This prevents inconsistencies result from operating system-specific behaviors that are out of scope.</div>
+
+### 4.2. Driving on Flat Surfaces Only
+<div align="justify">All the test are limited to flat surfaces, since the Sentinel’s navigation and performance are only validated in these conditions. Testing on the rough terrain is beyond of the current scope of the Sentinel.</div>
+
+### 4.3. Well-Lit Environment
+<div align="justify">Testings are performed in a controlled, well-lit environment to ensure consistent sensor performance and reduce variability. Low or variable lighting conditions are outside the current test parameters.</div>
+
+### 4.4. Limited to the ROS-Jazzy and Gazebo Harmonic Versions
+<div align="justify">The system only be evaluated using ROS-Jazzy and Gazebo Harmonic versions. Compatibility with older versions or alternative releases will not be tested.</div>
+
+### 4.5. Internet Connectivity and Real Time Data
+<div align="justify">The Sentinel is designed to remain constantly connected to the internet to send and receive real-time data for remote monitoring, control, and updates. Testing without an internet connection or under intermittent network conditions is out of scope for the Sentinel.</div>
+
 ## 5. Pass/Fail Criteria
-### 5.1 Manual Driving 
+### 5.1. Manual Movement 
 
 <div align="justify">The Sentinel must move in four directions without struggling. Also, the linear speed of the Sentinel must be adjustable.</div>
 
-### 5.2 Autonomous Driving
+### 5.2. Autonomous Movement
 
 <div align="justify">The Sentinel will use an autonomous movement algorithm that will handle driving without any crashes and explore the whole room that Sentinel has in it.</div>
 
-### 5.3 Manual Mapping
+### 5.3. Manual Mapping
 
 <div align="justify">The algorithm should create at least 95% accurate 2D maps in a simulation environment and 90% accurate 2D maps in real life conditions while the Sentinel is driven by the user.</div>
 
 <div align="justify">The 3D map creating algorithm should properly create objects in the correct location of themselves and place them accordingly with a maximum of 10% error margin in both simulation and real life conditions while the Sentinel is driven by the user. </div>
 
-### 5.4 Autonomous Mapping
+### 5.4. Autonomous Mapping
 
 <div align="justify">The algorithm should create at least 95% accurate 2D maps in a simulation environment and 90% accurate 2D maps in real life conditions while the Sentinel is driven by the autonomous drive algorithm.</div>
 
 <div align="justify">The 3D map creating algorithm should properly create objects in the correct location of themselves and place them accordingly with a maximum of 10% error margin  in both simulation and real life conditions while the Sentinel is driven by the autonomous drive algorithm. </div>
 
-### 5.5 Object Detection
+### 5.5. Object Detection
 
 <div align="justify">The object detection algorithm must process frames fast enough to catch the camera stream, and must classify objects with respect to these images. The accuracy of classifying objects should have accuracy higher than 75%.</div>
 
-### 5.6 Simulation 
+### 5.6. Simulation 
 
 <div align="justify">The simulation must mimic real world scenarios such as friction, objects, lidar data and camera view. Simulation and real world movement must be identical to each other. (For example if Sentinel turns with 45 degrees angle, the simulated car must also be turned with 45 degrees angle. </div>
 
