@@ -68,31 +68,32 @@ This document will provide a detailed explanation of the test cases. Additionall
 
 |   TC_ID  |   Requirements  | Priority |                                           Scenario                                           |
 |:--------:|:---------------:|:--------:|:--------------------------------------------------------------------------------------------:|
-| MM.2D.01 | Joystick, Lidar | Low      | Sentinel will move with user control  in a straight line without objects in simulation.      |
-| MM.2D.02 | Joystick, Lidar | Medium   | Sentinel will move with user control  in different directions without objects in simulation. |
-| MM.2D.03 | Joystick, Lidar | Medium   | Sentinel will move with user control  in a straight line with an object in simulation.       |
-| MM.2D.04 | Joystick, Lidar | High     | Sentinel will move around with user control with different objects in simulation.            |
-| MM.2D.05 | Joystick, Lidar | High     | Sentinel will move around with user control with different objects in the real room.         |
+| MM.2D.01 | Joystick, Lidar | Low      | The 2D map will be created while Sentinel is moving with user control in a straight line without objects in simulation.      |
+| MM.2D.02 | Joystick, Lidar | Medium   | The 2D map will be created while Sentinel is moving with user control in different directions without objects in simulation.|
+| MM.2D.03 | Joystick, Lidar | Medium   | The 2D map will be created while Sentinel is moving with user control in a straight line with an object in simulation.|
+| MM.2D.04 | Joystick, Lidar | High     | The 2D map will be created while Sentinel is moving around with user control with different objects in simulation.|
+| MM.2D.05 | Joystick, Lidar | High     |The 2D map will be created while Sentinel is moving around with user control with different objects in the real room.|
 
 |   TC_ID  |       Requirements      | Priority |                                       Scenario                                       |
 |:--------:|:-----------------------:|:--------:|:------------------------------------------------------------------------------------:|
-| MM.3D.01 | Joystick, Lidar, Camera | Medium   | Sentinel will move around with user control with different objects in simulation.    |
-| MM.3D.02 | Joystick, Lidar, Camera | High     | Sentinel will move around with user control with different objects in the real room. |
+| MM.3D.01 | Joystick, Lidar, Camera | Medium   | The 3D map will be created while Sentinel is moving around with user control with different objects in simulation.    |
+| MM.3D.02 | Joystick, Lidar, Camera | High     |The 3D map will be created while Sentinel is moving around with user control with different objects in the real room. |
 
 ### 2.6. Autonomous Mapping
 
-<div align="justify">2D and 3D mapping process while the user drives the Sentinel manually from the joystick.</div>
+<div align="justify">2D and 3D mapping process while the Sentinel is controlled by the autonomous algorithms.</div>
 
 |   TC_ID  |             Requirements             | Priority |                                  Scenario                                  |
 |:--------:|:------------------------------------:|:--------:|:--------------------------------------------------------------------------:|
-| AM.2D.01 | Joystick, Lidar, Autonomous Movement | High     | Sentinel will move using an autonomous movement algorithm in a simulation. |
-| AM.2D.02 | Joystick, Lidar, Autonomous Movement | High     | Sentinel will move using an autonomous movement algorithm in a real room.  |
+| AM.2D.01 | Joystick, Lidar, Autonomous Movement | High     | The 2D map will be created while Sentinel is moving, using an autonomous movement algorithm in a simulation.|
+| AM.2D.02 | Joystick, Lidar, Autonomous Movement | High     | The 2D map will be created while Sentinel is moving, using an autonomous movement algorithm in a real room.
+|
 
 
 |   TC_ID  |                 Requirements                 | Priority |                                  Scenario                                  |
 |:--------:|:--------------------------------------------:|:--------:|:--------------------------------------------------------------------------:|
-| AM.3D.01 | Joystick, Lidar, Camera, Autonomous Movement | High     | Sentinel will move using an autonomous movement algorithm in a simulation. |
-| AM.3D.02 | Joystick, Lidar, Camera, Autonomous Movement | High     | Sentinel will move using an autonomous movement algorithm in a real room.  |
+| AM.3D.01 | Joystick, Lidar, Camera, Autonomous Movement | High     | The 3D map will be created while Sentinel is moving, using an autonomous movement algorithm in a simulation. |
+| AM.3D.02 | Joystick, Lidar, Camera, Autonomous Movement | High     | The 3D map will be created while Sentinel is moving, using an autonomous movement algorithm in a real room.  |
 
 ### 2.7. Object Detection
 
