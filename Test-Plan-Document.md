@@ -5,6 +5,15 @@
 ## 2. Features To Be Tested
 ### 2.1. Web UI
 ### 2.2. Hardware
+
+| TC_ID | Requirements | Priority | Scenario |
+|:-------:|:-------------:|:----------:|:----------:|
+| H.01 | Wires, Tires, Motors, Car Chassis, Motor Driver, Battery, Powerbank, Raspberry Pi | Low | The user can control the Sentinel without any loose contact in cables. The Sentinel must move to the desired direction instantly. |
+| H.02 | Wires, Tires, Motors, Car Chassis, Motor Driver, Battery, Powerbank, Raspberry Pi | Low | The motor driver can deliver the required voltage to motors for the movement with respect to given direction. |
+| H.03 | Wires, Tires, Motors, Car Chassis, Motor Driver, Battery, Powerbank, Raspberry Pi | Low | All of the motors can be turned to the desired way while Sentinel is controlling. (forward or backward) |
+| H.04 | Wires, Tires, Motors, Car Chassis, Motor Driver, Battery, Powerbank, Raspberry Pi | Low | The Sentinel's Lithium-Ion battery can deliver 1.5 hours of continuous operation at maximum power. |
+| H.05 | Wires, Tires, Motors, Car Chassis, Motor Driver, Battery, Powerbank, Raspberry Pi | Low | The Sentinel's powerbank can deliver 8 hours of continuous operation at maximum power |
+
 ### 2.3. Manual Movement
 <div align="justify"> Manual Movement processes while The Sentinel is controlled by a user from a joystick or keyboard in a simulation or real life. </div>   
 &nbsp;
@@ -71,9 +80,73 @@
 
 ### 2.8. Simulation
 
+| TC_ID | Requirements | Priority | Scenario |
+|:-------:|:-------------:|:----------:|:----------:|
+| S.01 | Remote Computer, ROS2 Jazzy Harmonic | High | The movement of the Sentinel must be the same on RViz and Gazebo. |
+| S.02 | Remote Computer, ROS2 Jazzy Harmonic | High | The Sentinel can create a 2D map of the Gazebo simulation world. |
+| S.03 | Remote Computer, ROS2 Jazzy, Gazebo Harmonic | High | The Sentinel can create a 3D map of the Gazebo simulation world. |
+| S.04 | Remote Computer, ROS2 Jazzy, Gazebo Harmonic | High | The Sentinel can move by avoiding objects on the Gazebo simulation world |
+| S.05 | Remote Computer, ROS2 Jazzy, Gazebo Harmonic | High | The Sentinel can move autonomously to a published point on the Gazebo simulation world. |
+
 ## 3. Detailed Test Cases
 ### 3.1. Web UI
 ### 3.2. Hardware
+
+| TC_ID | H.01 |
+|:-------:|:------:|
+| Purpose | Controlling the Sentinel |
+| Requirements | Wires, Tires, Motors, Car Chassis, Motor Driver, Battery, Powerbank, Raspberry Pi |
+| Priority | Low |
+| Estimated Time Needed | 5 minutes |
+| Dependency | Well connected wires. |
+| Setup | Give power to motors and Raspberry Pi. Connect the joystick. |
+| Procedure | 1. Run the manual movement package on both Raspberry Pi and Remote Computer.<br>2. Control the car via joystick or keyboard<br>3. Check the movement of the car |
+| Cleanup | Interrupt both packages. Power off the battery and Raspberry Pi. |
+
+| TC_ID | H.02 |
+|:-------:|:------:|
+| Purpose | Controlling the Sentinel |
+| Requirements | Wires, Tires, Motors, Car Chassis, Motor Driver, Battery, Powerbank, Raspberry Pi |
+| Priority | Low |
+| Estimated Time Needed | 5 minutes |
+| Dependency | Well connected wires. |
+| Setup | Give power to motors and Raspberry Pi. Connect the joystick. |
+| Procedure | 1. Run the manual movement package on both Raspberry Pi and Remote Computer.<br>2. Drive the Sentinel via joystick or keyboard<br>3. Check the voltage values on motor driver via voltmeter |
+| Cleanup | Interrupt both packages. Power off the battery and Raspberry Pi. |
+
+| TC_ID | H.03 |
+|:-------:|:------:|
+| Purpose | Controlling the Sentinel |
+| Requirements | Wires, Tires, Motors, Car Chassis, Motor Driver, Battery, Powerbank, Raspberry Pi |
+| Priority | Low |
+| Estimated Time Needed | 5 minutes |
+| Dependency | Well connected wires. |
+| Setup | Give power to motors and Raspberry Pi. Connect the joystick. |
+| Procedure | 1. Run the manual movement package on both Raspberry Pi and Remote Compuer.<br>2. Drive the car in backward and forward direction.<br>3. Check the movement of all motors |
+| Cleanup | Interrupt both packages. Power off the battery and Raspberry Pi. |
+
+| TC_ID | H.04 |
+|:-------:|:------:|
+| Purpose | Powering the motors |
+| Requirements | Wires, Tires, Motors, Car Chassis, Motor Driver, Battery, Powerbank, Raspberry Pi |
+| Priority | Low |
+| Estimated Time Needed | 1.5 Hours |
+| Dependency | Fully charged battery. |
+| Setup | Give power to motors and Raspberry Pi. |
+| Procedure | 1. Run the desired package that uses motors on the system.<br>2. Check the time |
+| Cleanup | Interrupt packages. Power off the battery and Raspberry Pi. |
+
+| TC_ID | H.05 |
+|:-------:|:------:|
+| Purpose | Powering the Raspberry Pi |
+| Requirements | Wires, Tires, Motors, Car Chassis, Motor Driver, Battery, Powerbank, Raspberry Pi |
+| Priority | Low |
+| Estimated Time Needed | 8 Hours |
+| Dependency | Fully charged powerbank. |
+| Setup | Give power to the Raspberry Pi. |
+| Procedure | 1. Open the Raspberry Pi.<br>2. Check the time |
+| Cleanup | Power off the Raspberry Pi. |
+
 ### 3.3. Manual Movement
 |         TC_ID         |                                                                                               MMV.01                                                                                               |
 |:---------------------:|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
@@ -313,6 +386,60 @@
 
 ### 3.8 Simulation
 
+| TC_ID | S.01 |
+|:-------:|:------:|
+| Purpose | Movement of the Sentinel on simulation world |
+| Requirements | Remote Computer, ROS2 Jazzy, Gazebo Harmonic |
+| Priority | High |
+| Estimated Time Needed | 10 Minutes |
+| Dependency | Installed RViz and Gazebo Harmonic |
+| Setup | The accurate URDF model of Sentinel |
+| Procedure | 1. Run simulation package<br>2. Compare the movement of Sentinel on RViz and Gazebo it must be same |
+| Cleanup | Interrupt the package |
+
+| TC_ID | S.02 |
+|:-------:|:------:|
+| Purpose | 2D mapping |
+| Requirements | Remote Computer, ROS2 Jazzy, Gazebo Harmonic |
+| Priority | High |
+| Estimated Time Needed | 10 Minutes |
+| Dependency | Installed RViz, Gazebo Harmonic and SLAM Toolbox |
+| Setup | The accurate URDF model of Sentinel |
+| Procedure | 1. Run the simulation package<br>2. Start to mapping<br>3. Check the created map on RViz |
+| Cleanup | Interrupt the package |
+
+| TC_ID | S.03 |
+|:-------:|:------:|
+| Purpose | 3D mapping |
+| Requirements | Remote Computer, ROS2 Jazzy, Gazebo Harmonic |
+| Priority | High |
+| Estimated Time Needed | 10 Minutes |
+| Dependency | Installed RViz and Gazebo Harmonic |
+| Setup | The accurate URDF model of Sentinel |
+| Procedure | 1. Run simulation package<br>2. Start to mapping<br>3. Check the created map on RTAB-Map |
+| Cleanup | Interrupt the package |
+
+| TC_ID | S.04 |
+|:-------:|:------:|
+| Purpose | Object Avoidance |
+| Requirements | Remote Computer, ROS2 Jazzy, Gazebo Harmonic |
+| Priority | High |
+| Estimated Time Needed | 10 Minutes |
+| Dependency | Installed RViz and Gazebo Harmonic |
+| Setup | The accurate URDF model of Sentinel |
+| Procedure | 1. Run the simulation package<br>2. Put obstacle objects on the Gazebo Simulation World<br>3. Start autonomous movement<br>4. Check the movement |
+| Cleanup | Interrupt the package |
+
+| TC_ID | S.05 |
+|:-------:|:------:|
+| Purpose | Movement of the Sentinel on simulation world |
+| Requirements | Remote Computer, ROS2 Jazzy, Gazebo Harmonic |
+| Priority | High |
+| Estimated Time Needed | 10 Minutes |
+| Dependency | Installed RViz and Gazebo Harmonic |
+| Setup | The accurate URDF model of Sentinel |
+| Procedure | 1. Run the simulation package<br>2. Publish a 2D pose estimation on RViz<br>3. Check the movement |
+| Cleanup | Interrupt the package |
 
 ## 4. Features To Be Not Tested
 
