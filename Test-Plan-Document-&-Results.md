@@ -608,3 +608,50 @@ This document will provide a detailed explanation of the test cases. Additionall
 * 100% of the test cases are executed.
 * 90% of the test cases passed.
 * All High and Medium Priority test cases passed.  
+
+
+
+# Test Results
+
+| TC_ID      | Priority | Result | Explanation                                                                 |
+|------------|----------|--------|-----------------------------------------------------------------------------|
+| WUI.01     | Low      | Pass   | Make movement visible on web browser.                                      |
+| WUI.02     | Low      | Fail   | User cannot control using keyboard.                                        |
+| WUI.03     | Low      | Pass   | User can see real-time video captured by camera.                           |
+| WUI.04     | Low      | Pass   | Make visible 2D map on web browser.                                        |
+| WUI.05     | Low      | Pass   | Make visible 3D Car model with movement direction.                         |
+| WUI.06     | Low      | Pass   | Make visible 3D Map on web browser.                                        |
+| WUI.07     | Low      | Pass   | User can see logs.                                                         |
+| H.01       | Low      | Pass   | Make controllable without any loose contact in cables.                     |
+| H.02       | Low      | Pass   | Motor driver can deliver required voltage.                                 |
+| H.03       | Low      | Pass   | Motors can be turned (forward and backward).                               |
+| H.04       | Low      | Pass   | Battery can deliver 1.5 hours of continuous operation.                     |
+| H.05       | Low      | Pass   | Powerbank can deliver 8 hours of continuous operation.                     |
+| MMV.01     | High     | Pass   | Manual Movement can process while controlled by the user in real life.    |
+| MMV.02     | Medium   | Pass   | Manual Movement can process while controlled by the user in simulation.   |
+| AMV.01     | Medium   | Pass   | Autonomous Movement can process while Sentinel is moving autonomously.    |
+| AMV.02     | Medium   | Pass   | Autonomous Movement will process in simulation without user control.      |
+| MM.2D.01   | Low      | Pass   | 2D map can be created while moving with user control in simulation.       |
+| MM.2D.02   | Medium   | Pass   | 2D map can be created with user control in different directions.          |
+| MM.2D.03   | Medium   | Pass   | 2D map can be created with user control in a straight line.               |
+| MM.2D.04   | High     | Pass   | 2D map can be created with user control with objects in simulation.       |
+| MM.2D.05   | High     | Pass   | 2D map can be created with user control with objects in real room.        |
+| MM.3D.01   | Medium   | Pass   | 3D map can be created with user control with objects in simulation.       |
+| MM.3D.02   | Low      | Fail   | 3D map cannot be created in the real room.                                 |
+| AM.2D.01   | High     | Pass   | 2D map can be created using autonomous algorithm in simulation.           |
+| AM.2D.02   | High     | Pass   | 2D map can be created using autonomous algorithm in a real room.          |
+| AM.3D.01   | High     | Pass   | 3D map can be created using autonomous algorithm in simulation.           |
+| AM.3D.02   | Low      | Fail   | 3D map cannot be created in a real room.                                   |
+| OD.01      | Medium   | Pass   | Object detection works in the simulation world.                            |
+| OD.02      | Medium   | Pass   | Object detection works in the real world.                                  |
+| OD.03      | Medium   | Pass   | System can identify and distinguish multiple objects.                      |
+| OD.04      | Medium   | Pass   | System detects objects at varying distances.                               |
+| OD.05      | Medium   | Pass   | Evaluate the accuracy of detected objects.                                 |
+| OD.06      | Medium   | Pass   | Object detection meets real-time performance during movement.             |
+| S.01       | High     | Pass   | Sentinel's movement is the same on RViz and Gazebo.                        |
+| S.02       | High     | Pass   | Sentinel can create a 2D map of the Gazebo simulation world.              |
+| S.03       | High     | Pass   | Sentinel can create a 3D map of the Gazebo simulation world.              |
+| S.04       | High     | Pass   | Sentinel can move by avoiding objects in the Gazebo simulation world.     |
+| S.05       | High     | Pass   | Sentinel can move autonomously to a published point in Gazebo simulation. |
+
+
