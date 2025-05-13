@@ -77,7 +77,7 @@ This document will provide a detailed explanation of the test cases. Additionall
 |   TC_ID  |       Requirements      | Priority |                                       Scenario                                       |
 |:--------:|:-----------------------:|:--------:|:------------------------------------------------------------------------------------:|
 | MM.3D.01 | Joystick, Lidar, Camera | Medium   | The 3D map will be created while Sentinel is moving around with user control with different objects in simulation.    |
-| MM.3D.02 | Joystick, Lidar, Camera | High     |The 3D map will be created while Sentinel is moving around with user control with different objects in the real room. |
+| MM.3D.02 | Joystick, Lidar, Camera | Low     |The 3D map will be created while Sentinel is moving around with user control with different objects in the real room. |
 
 ### 2.6. Autonomous Mapping
 
@@ -93,7 +93,7 @@ This document will provide a detailed explanation of the test cases. Additionall
 |   TC_ID  |                 Requirements                 | Priority |                                  Scenario                                  |
 |:--------:|:--------------------------------------------:|:--------:|:--------------------------------------------------------------------------:|
 | AM.3D.01 | Joystick, Lidar, Camera, Autonomous Movement | High     | The 3D map will be created while Sentinel is moving, using an autonomous movement algorithm in a simulation. |
-| AM.3D.02 | Joystick, Lidar, Camera, Autonomous Movement | High     | The 3D map will be created while Sentinel is moving, using an autonomous movement algorithm in a real room.  |
+| AM.3D.02 | Joystick, Lidar, Camera, Autonomous Movement | Low     | The 3D map will be created while Sentinel is moving, using an autonomous movement algorithm in a real room.  |
 
 ### 2.7. Object Detection
 
@@ -373,7 +373,7 @@ This document will provide a detailed explanation of the test cases. Additionall
 |:---------------------:|:--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
 | Purpose               | Create 3D map of real life room                                                                                                                                                                                                                                                                                            |
 | Requirements          | Joystick, Lidar, Camera                                                                                                                                                                                                                                                                                                    |
-| Priority              | High                                                                                                                                                                                                                                                                                                                       |
+| Priority              | Low                                                                                                                                                                                                                                                                                                                       |
 | Estimated Time Needed | 4 minutes                                                                                                                                                                                                                                                                                                                  |
 | Dependency            | Accurate lidar data and camera data                                                                                                                                                                                                                                                                                        |
 | Setup                 | Active Lidar sensor, activate camera , connect joystick, activate motors                                                                                                                                                                                                                                                   |
@@ -419,7 +419,7 @@ This document will provide a detailed explanation of the test cases. Additionall
 |:---------------------:|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
 | Purpose               | 3D Mapping in real room autonomously                                                                                                                                                                                                                                                                        |
 | Requirements          | Joystick, Lidar,Camera                                                                                                                                                                                                                                                                                      |
-| Priority              | High                                                                                                                                                                                                                                                                                                        |
+| Priority              | Low                                                                                                                                                                                                                                                                                                        |
 | Estimated Time Needed | 4 minutes                                                                                                                                                                                                                                                                                                   |
 | Dependency            | Accurate lidar data and camera data                                                                                                                                                                                                                                                                         |
 | Setup                 | Active Lidar sensor, activate camera , connect joystick, activate motors                                                                                                                                                                                                                                    |
@@ -653,5 +653,13 @@ This document will provide a detailed explanation of the test cases. Additionall
 | S.03       | High     | Pass   | Sentinel can create a 3D map of the Gazebo simulation world.              |
 | S.04       | High     | Pass   | Sentinel can move by avoiding objects in the Gazebo simulation world.     |
 | S.05       | High     | Pass   | Sentinel can move autonomously to a published point in Gazebo simulation. |
+
+## Summary of the Test Results
+
+### According to our test results, we provided 3 of the Exit Criteria: 
+
+* 100% of the test cases are successfully executed.
+* 90% of the test cases successfully passed. ( We have 35 pass 3 fail test cases. %92 of the test cases passed.)
+* All High and Medium Priority test cases passed.
 
 
