@@ -611,7 +611,7 @@ This document will provide a detailed explanation of the test cases. Additionall
 
 
 
-# Test Results
+## 7. Test Results
 
 | TC_ID      | Priority | Result | Explanation                                                                 |
 |------------|----------|--------|-----------------------------------------------------------------------------|
@@ -654,9 +654,9 @@ This document will provide a detailed explanation of the test cases. Additionall
 | S.04       | High     | Pass   | Sentinel can move by avoiding objects in the Gazebo simulation world.     |
 | S.05       | High     | Pass   | Sentinel can move autonomously to a published point in Gazebo simulation. |
 
-## Summary of the Test Results
+### 7.1. Summary of the Test Results
 
-### According to our test results, we provided 3 of the Exit Criteria: 
+#### According to our test results, we provided 3 of the Exit Criteria: 
 
 * 100% of the test cases are successfully executed.
 * 90% of the test cases successfully passed. ( We have 35 pass 3 fail test cases. %92 of the test cases passed.)
