@@ -1,0 +1,1 @@
+You can reach our CENG 408 posters to click [here.](https://github.com/CankayaUniversity/ceng-407-408-2024-2025-Sentinel-Autonomous-Discovery-Vehicle/blob/main/documents/pdf/posters.pdf)
